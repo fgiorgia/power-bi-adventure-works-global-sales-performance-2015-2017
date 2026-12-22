@@ -1,0 +1,53 @@
+table Dim_Product_Subcategories
+	lineageTag: 00a8beb4-8d29-4b86-bf74-2f16094a74dc
+
+	column ProductSubcategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9320208c-6d01-44b1-a58f-62cf1d21da56
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubcategoryName
+		dataType: string
+		lineageTag: 62585e64-a285-4594-a113-a4657e8de77c
+		summarizeBy: none
+		sourceColumn: SubcategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1766b779-f7de-4eef-8da6-b56161e7af91
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Product_Subcategories = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files(DataFolderPath),
+				    #"Added Custom" = Table.AddColumn(Source, "Custom", each Csv.Document([Content])),
+				    #"Filtered Rows" = Table.SelectRows(#"Added Custom", each true),
+				    #"SelectedFile" = #"Filtered Rows"{[Name="AdventureWorks_Product_Subcategories.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"SelectedFile",[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductSubcategoryKey", Int64.Type}, {"SubcategoryName", type text}, {"ProductCategoryKey", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

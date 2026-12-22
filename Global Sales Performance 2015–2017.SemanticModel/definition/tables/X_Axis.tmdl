@@ -1,0 +1,21 @@
+table X_Axis
+	lineageTag: 0cce7ead-98a6-4157-aaee-bdc5fd38b3bb
+
+	column X
+		formatString: 0
+		lineageTag: 03ef07c5-f154-499e-a5da-e6f574cb0cf7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [X]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition X_Axis = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS (
+				    GENERATESERIES ( 1, DISTINCTCOUNT ( Dim_Products[ProductName] ) ),
+				    "X", [Value]
+				)
+

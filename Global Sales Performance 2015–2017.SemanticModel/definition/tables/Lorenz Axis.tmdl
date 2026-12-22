@@ -1,0 +1,21 @@
+table 'Lorenz Axis'
+	lineageTag: 76974740-0a5e-4d49-b7ae-d0bc5185b920
+
+	column 'Share of Products'
+		formatString: 0%
+		lineageTag: 3ac6b2d4-eee6-4686-9a8c-5fc338df04a3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Share of Products]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Lorenz Axis' = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS (
+				    GENERATESERIES ( 0, 200, 1 ),
+				    "Share of Products", [Value] / 200
+				)
+

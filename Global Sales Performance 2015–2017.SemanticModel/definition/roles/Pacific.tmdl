@@ -1,0 +1,7 @@
+role Pacific
+	modelPermission: read
+
+	tablePermission Dim_Territories = Dim_Territories[Continent] = "Pacific"
+
+	annotation PBI_Id = 2343b620cfbf4a889b2c3947240fbaa0
+

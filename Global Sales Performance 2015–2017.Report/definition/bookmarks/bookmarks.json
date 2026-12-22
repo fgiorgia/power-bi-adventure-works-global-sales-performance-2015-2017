@@ -1,0 +1,68 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "ec9acdbb002bd62003c8"
+    },
+    {
+      "name": "03f2b8965307970690ae"
+    },
+    {
+      "name": "0fa2186361b39b36225a"
+    },
+    {
+      "name": "444856930e98ecd2c114"
+    },
+    {
+      "name": "c44ff8dbb18c94a0a24b"
+    },
+    {
+      "name": "dc59cea7e0d8638984ee"
+    },
+    {
+      "name": "4a2549cbe4aa6405aaa3"
+    },
+    {
+      "name": "89a4fa07007a0c608d79"
+    },
+    {
+      "name": "8f8ff967c74c0710b2d6"
+    },
+    {
+      "name": "a37cbd0b609b304a8077"
+    },
+    {
+      "name": "d9b423d4048044a741a2"
+    },
+    {
+      "name": "2bc011bf1721b88e9079"
+    },
+    {
+      "name": "9be48e6e6b3e0ced929b"
+    },
+    {
+      "name": "983609ffb36028e77c15"
+    },
+    {
+      "name": "b1f20d8730c5420431ed"
+    },
+    {
+      "name": "e3cd190d0509769e147e"
+    },
+    {
+      "name": "f5b47c052ae9366baa21"
+    },
+    {
+      "name": "83cdcfd0d3008c281c50"
+    },
+    {
+      "name": "1673becc79de67079025"
+    },
+    {
+      "name": "9721f83e0ae69183a944"
+    },
+    {
+      "name": "02b65ac6c08136b242a7"
+    }
+  ]
+}

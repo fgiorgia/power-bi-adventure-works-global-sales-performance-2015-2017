@@ -1,0 +1,66 @@
+table Fact_Returns
+	lineageTag: 276ab9e1-de12-4a1b-93ca-668a61aed5e1
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c7d2dd7e-c812-47b9-8062-0093cdbaf21e
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TerritoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 508117ae-e869-4154-a224-f7a43d922fed
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1123d0c5-3627-4168-ae31-87462538a81b
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 100ed50a-1557-4dff-aede-ceb07c7d3692
+		summarizeBy: sum
+		sourceColumn: ReturnQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Returns = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files(DataFolderPath),
+				    #"Added Custom" = Table.AddColumn(Source, "Custom", each Csv.Document([Content])),
+				    #"Filtered Rows" = Table.SelectRows(#"Added Custom", each true),
+				    #"SelectedFile" = #"Filtered Rows"{[Name="AdventureWorks_Returns.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"SelectedFile",[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ReturnDate", type text}, {"TerritoryKey", Int64.Type}, {"ProductKey", Int64.Type}, {"ReturnQuantity", Int64.Type}}),
+				    #"Convert ReturnDate to Date" = Table.TransformColumnTypes(#"Changed Type", {{"ReturnDate", type date}}, "en-US")
+				in
+				    #"Convert ReturnDate to Date"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

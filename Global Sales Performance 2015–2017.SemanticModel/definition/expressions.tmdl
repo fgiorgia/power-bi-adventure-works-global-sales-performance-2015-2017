@@ -1,0 +1,105 @@
+expression Parameter1 = #"Sample File" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 2961eee1-5014-4bd3-8cb8-5c57be356c88
+	queryGroup: 'Transform File from AdventureWorks\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression Parameter2 = #"Sample File (2)" meta [IsParameterQuery=true, BinaryIdentifier=#"Sample File (2)", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 44eaf569-adec-460f-a7c6-8c9e8e984af4
+	queryGroup: 'Transform File from AdventureWorks (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Sample File' =
+		let
+		    Source = Folder.Files(DataFolderPath),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: d5eae4a5-1d83-40da-a4a3-35328b9a6d9d
+	queryGroup: 'Transform File from AdventureWorks\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File' =
+		let
+		    Source = Csv.Document(Parameter1,[Delimiter=",", Columns=1, Encoding=1252, QuoteStyle=QuoteStyle.Csv])
+		in
+		    Source
+	lineageTag: fc06d3fe-cfb8-446e-a62d-dfd33eefe302
+	queryGroup: 'Transform File from AdventureWorks'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File' =
+		let
+		    Source = (Parameter1 as binary) => let
+		    Source = Csv.Document(Parameter1,[Delimiter=",", Columns=1, Encoding=1252, QuoteStyle=QuoteStyle.Csv])
+		in
+		    Source
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File""}" ]
+	lineageTag: b898f5b2-9514-4f99-afb2-b198db852579
+	queryGroup: 'Transform File from AdventureWorks\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample File (2)' =
+		let
+		    Source = Folder.Files(DataFolderPath),
+		    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+		    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+		    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns1", each ([Source.Name] = "AdventureWorks_Sales_2015.csv" or [Source.Name] = "AdventureWorks_Sales_2016.csv" or [Source.Name] = "AdventureWorks_Sales_2017.csv")),
+		    Navigation1 = #"Filtered Rows"{0}[Content]
+		in
+		    Navigation1
+	lineageTag: b8100342-3a53-4747-ba58-55112cca0333
+	queryGroup: 'Transform File from AdventureWorks (2)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample File (2)' =
+		let
+		    Source = Csv.Document(Parameter2,[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+	lineageTag: bd100928-cf4b-4401-a771-cc80f8d046e5
+	queryGroup: 'Transform File from AdventureWorks (2)'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform File (2)' =
+		let
+		    Source = (Parameter2 as binary) => let
+		    Source = Csv.Document(Parameter2,[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		in
+		    #"Promoted Headers"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transform Sample File (2)""}" ]
+	lineageTag: b1bb5ab3-69eb-49b3-a50a-2e0eeb0050d2
+	queryGroup: 'Transform File from AdventureWorks (2)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+expression AdventureWorks =
+		let
+		    Source = Folder.Files(DataFolderPath),
+		    #"Filtered Rows" = Table.SelectRows(Source, each true)
+		in
+		    #"Filtered Rows"
+	lineageTag: 09ce023a-fffe-45fd-8c12-2499cf095f52
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression DataFolderPath = "C:\AdventureWorks\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9ec469ae-ec51-41de-8095-d5620e24f42a
+
+	annotation PBI_ResultType = Text
+

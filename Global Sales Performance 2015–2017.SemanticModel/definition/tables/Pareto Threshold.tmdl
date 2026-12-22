@@ -1,0 +1,18 @@
+table 'Pareto Threshold'
+	lineageTag: 0d2619bb-2065-4c5c-9990-43992dd6eea0
+
+	column Value
+		formatString: 0%;-0%;0%
+		lineageTag: 5dc07e44-bf2d-4b84-b357-88957c523c49
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Pareto Threshold' = calculated
+		mode: import
+		source =
+				
+				GENERATESERIES ( 0.50, 1.00, 0.05 )
+

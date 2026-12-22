@@ -1,0 +1,235 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU10",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ecc56878d0b29187683e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Calendar"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dim_Calendar",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "Year"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isHiddenInViewMode": true,
+        "isLockedInViewMode": true,
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "pdfViewer392A657C115F4015AD64793E71199A8B",
+    "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "htmlContent443BE3AD55E043BF878BED274D3A6855"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU10",
+          "path": "BaseThemes/CY25SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "adventure-works-logo-150x1505606987429442745.png",
+          "path": "adventure-works-logo-150x1505606987429442745.png",
+          "type": "Image"
+        },
+        {
+          "name": "customers-default7074380137373335.png",
+          "path": "customers-default7074380137373335.png",
+          "type": "Image"
+        },
+        {
+          "name": "customers-onhover2799383489357028.png",
+          "path": "customers-onhover2799383489357028.png",
+          "type": "Image"
+        },
+        {
+          "name": "customers-onhover4080095197208864.png",
+          "path": "customers-onhover4080095197208864.png",
+          "type": "Image"
+        },
+        {
+          "name": "filter-default250012602612247.png",
+          "path": "filter-default250012602612247.png",
+          "type": "Image"
+        },
+        {
+          "name": "filter-onhover060070480553233496.png",
+          "path": "filter-onhover060070480553233496.png",
+          "type": "Image"
+        },
+        {
+          "name": "filter-onhover5561869114040822.png",
+          "path": "filter-onhover5561869114040822.png",
+          "type": "Image"
+        },
+        {
+          "name": "home-default2692312506812068.png",
+          "path": "home-default2692312506812068.png",
+          "type": "Image"
+        },
+        {
+          "name": "home-onhover9077573089695005.png",
+          "path": "home-onhover9077573089695005.png",
+          "type": "Image"
+        },
+        {
+          "name": "home-onhover9607693344571011.png",
+          "path": "home-onhover9607693344571011.png",
+          "type": "Image"
+        },
+        {
+          "name": "map-default6782738261256324.png",
+          "path": "map-default6782738261256324.png",
+          "type": "Image"
+        },
+        {
+          "name": "map-onhover4546258098071163.png",
+          "path": "map-onhover4546258098071163.png",
+          "type": "Image"
+        },
+        {
+          "name": "map-onhover8072823613026346.png",
+          "path": "map-onhover8072823613026346.png",
+          "type": "Image"
+        },
+        {
+          "name": "product-default6357190165569222.png",
+          "path": "product-default6357190165569222.png",
+          "type": "Image"
+        },
+        {
+          "name": "product-onhover7711713661024714.png",
+          "path": "product-onhover7711713661024714.png",
+          "type": "Image"
+        },
+        {
+          "name": "product-onhover784747027493209.png",
+          "path": "product-onhover784747027493209.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

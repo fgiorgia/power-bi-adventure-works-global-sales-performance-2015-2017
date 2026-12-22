@@ -1,0 +1,144 @@
+table Dim_Products
+	lineageTag: 64c2da9b-4aeb-4c2f-8d6f-3942d3e0aef7
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 98939508-47b4-496e-ae5e-c2a30a20257f
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1594dfe0-806f-438f-9a59-a8c9dc0bad6d
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSKU
+		dataType: string
+		lineageTag: 314dab8d-4c9e-40d4-987f-a4a73e61a935
+		summarizeBy: none
+		sourceColumn: ProductSKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 4058bf0f-ea32-4cf8-8368-ea56bb6d5c50
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelName
+		dataType: string
+		lineageTag: a7c375b1-d431-48ab-8ef5-b0c6e9f6255b
+		summarizeBy: none
+		sourceColumn: ModelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductDescription
+		dataType: string
+		lineageTag: 4aba4c23-0a65-4ecb-8312-1fa01e120462
+		summarizeBy: none
+		sourceColumn: ProductDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductColor
+		dataType: string
+		lineageTag: eb94d703-61c8-4410-9296-76ec33aeb810
+		summarizeBy: none
+		sourceColumn: ProductColor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSize
+		dataType: string
+		lineageTag: 1e94379f-28a6-4098-8890-dbc9805d44a0
+		summarizeBy: none
+		sourceColumn: ProductSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductStyle
+		dataType: string
+		lineageTag: 48a2b5d1-59eb-4390-b8e7-e6269e390dfd
+		summarizeBy: none
+		sourceColumn: ProductStyle
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCost
+		dataType: decimal
+		lineageTag: 8d0eed97-3390-47d4-a885-2731b43b4d65
+		summarizeBy: none
+		sourceColumn: ProductCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProductPrice
+		dataType: decimal
+		lineageTag: 20410ef6-a1f4-43c3-8c5e-4df581ff9357
+		summarizeBy: none
+		sourceColumn: ProductPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProductCode
+		dataType: string
+		lineageTag: 8b148c05-9a14-4fc9-a2a1-4be589a2de9b
+		summarizeBy: none
+		sourceColumn: ProductCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountPrice
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 402a5380-30ee-4a72-a5ba-18e1d0174190
+		summarizeBy: none
+		sourceColumn: DiscountPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition Dim_Products = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files(DataFolderPath),
+				    #"Added Custom" = Table.AddColumn(Source, "Custom", each Csv.Document([Content])),
+				    #"Filtered Rows" = Table.SelectRows(#"Added Custom", each true),
+				    #"SelectedFile" = #"Filtered Rows"{[Name="AdventureWorks_Products.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"SelectedFile",[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductKey", Int64.Type}, {"ProductSubcategoryKey", Int64.Type}, {"ProductSKU", type text}, {"ProductName", type text}, {"ModelName", type text}, {"ProductDescription", type text}, {"ProductColor", type text}, {"ProductSize", type text}, {"ProductStyle", type text}, {"ProductCost", type number}, {"ProductPrice", type number}}),
+				    #"Convert Prices to Currency" = Table.TransformColumnTypes(#"Changed Type", {{"ProductCost", Currency.Type}, {"ProductPrice", Currency.Type}}, "en-US"),
+				    #"Add ProductCode" = Table.AddColumn(#"Convert Prices to Currency", "ProductCode", each Text.BeforeDelimiter([ProductSKU], "-", 1)),
+				    #"Reordered ProductCode" = Table.ReorderColumns(#"Add ProductCode",{"ProductKey", "ProductSubcategoryKey", "ProductCode", "ProductSKU", "ProductName", "ModelName", "ProductDescription", "ProductColor", "ProductSize", "ProductStyle", "ProductCost", "ProductPrice"}),
+				    #"Add DiscountPrice" = Table.AddColumn(#"Reordered ProductCode", "DiscountPrice", each [ProductPrice] * 0.9, Currency.Type)
+				in
+				    #"Add DiscountPrice"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

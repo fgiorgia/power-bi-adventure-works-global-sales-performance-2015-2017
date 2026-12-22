@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Global Sales Performance 2015–2017"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "18bfbdd7-cbf9-4ea3-8f7f-deb813b133e0"
+  }
+}

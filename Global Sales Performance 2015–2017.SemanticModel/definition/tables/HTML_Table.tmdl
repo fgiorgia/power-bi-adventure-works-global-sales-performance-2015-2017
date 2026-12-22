@@ -1,0 +1,2219 @@
+table HTML_Table
+	lineageTag: b8eb5cc6-514f-4ef2-9e2e-bb39e03baf12
+
+	column 'HTML Docs' = ```
+			
+			VAR image = "https://learn.microsoft.com/en-us/dax/media/dax-sample-model/adventure-works-logo-150x150.png"
+			
+			RETURN
+			
+			"<!DOCTYPE html>
+			<html lang='en'>
+			<head>
+			    <meta charset='UTF-8' />
+			    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+			    <title>
+			      Global Sales Performance 2015–2017: Technical Documentation
+			    </title>
+			    <style>
+			      /* --- VARIABLES & RESET --- */
+			      :root {
+			        /* AdventureWorks Brand Colors */
+			        --aw-green: #448e4d; /* Main Brand Color */
+			        --aw-dark-green: #2f6a35; /* Headers */
+			        --aw-orange: #f49d23; /* Accents/Stars */
+			        --aw-black: #1a1a1a; /* Text */
+			        --aw-gray: #f4f4f4; /* Backgrounds */
+			        --aw-light-blue: #e3f2fd; /* Info Boxes */
+			      }
+			
+			      * {
+			        margin: 0;
+			        padding: 0;
+			        box-sizing: border-box;
+			      }
+			
+			      body {
+			        font-family: 'Segoe UI', 'Helvetica Neue', Tahoma, sans-serif;
+			        line-height: 1.6;
+			        color: var(--aw-black);
+			        background: #e0e0e0; /* Darker background for screen to make pages pop */
+			        -webkit-font-smoothing: antialiased;
+			      }
+			
+			      /* --- PAGE STRUCTURE (A4 PAPER) --- */
+			      .page {
+			        background: white;
+			        width: 100%;
+			        max-width: 210mm;
+			        min-height: 297mm;
+			        margin: 30px auto;
+			        padding: 50px;
+			        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+			        position: relative;
+			        overflow: hidden;
+			      }
+			
+			      /* --- COVER PAGE DESIGN --- */
+			      .cover-page {
+			        display: flex;
+			        flex-direction: column;
+			        justify-content: center;
+			        align-items: center;
+			        text-align: center;
+			        border-top: 20px solid var(--aw-green);
+			        border-bottom: 20px solid var(--aw-dark-green);
+			      }
+			
+			      .logo-container {
+			        width: 100%;
+			        margin-bottom: 40px;
+			      }
+			
+			      .logo-container img {
+			        width: clamp(150px, 22vw, 200px);
+			        max-width: 100%;
+			        height: auto;
+			        display: block;
+			        margin-inline: auto;
+			      }
+			
+			      .cover-title {
+			        font-size: 42px;
+			        font-weight: 800;
+			        color: var(--aw-dark-green);
+			        margin-bottom: 20px;
+			        line-height: 1.2;
+			        letter-spacing: -0.5px;
+			      }
+			
+			      .cover-subtitle {
+			        font-size: 24px;
+			        color: #666;
+			        font-weight: 300;
+			        margin-bottom: 60px;
+			        border-bottom: 2px solid var(--aw-orange);
+			        padding-bottom: 10px;
+			        display: inline-block;
+			      }
+			
+			      .cover-meta {
+			        background: var(--aw-gray);
+			        padding: 30px;
+			        border-radius: 8px;
+			        width: 100%;
+			        border-left: 5px solid var(--aw-orange);
+			        text-align: left;
+			      }
+			
+			      .cover-meta div {
+			        margin: 10px 0;
+			        font-size: 16px;
+			      }
+			
+			      .label {
+			        font-weight: 700;
+			        color: var(--aw-dark-green);
+			        width: 120px;
+			        display: inline-block;
+			      }
+			
+			      h1 {
+			        font-size: 28px;
+			        color: var(--aw-dark-green);
+			        margin: 40px 0 20px 0;
+			        border-bottom: 2px solid #eee;
+			        padding-bottom: 10px;
+			        display: flex;
+			        align-items: center;
+			      }
+			
+			      h1::before {
+			        content: '';
+			        display: inline-block;
+			        width: 8px;
+			        height: 28px;
+			        background-color: var(--aw-orange);
+			        margin-right: 12px;
+			        border-radius: 2px;
+			      }
+			
+			      h2 {
+			        font-size: 22px;
+			        color: var(--aw-green);
+			        margin: 30px 0 15px 0;
+			        font-weight: 600;
+			      }
+			
+			      h3 {
+			        font-size: 18px;
+			        color: #555;
+			        margin: 20px 0 10px 0;
+			        font-weight: 600;
+			      }
+			
+			      p {
+			        margin-bottom: 16px;
+			        text-align: justify;
+			        color: #444;
+			      }
+			
+			      a {
+			        color: var(--aw-dark-green);
+			        text-decoration: underline;
+			        text-decoration-color: var(--aw-orange);
+			        text-decoration-thickness: 2px;
+			        transition: all 0.2s ease;
+			      }
+			
+			      a:hover {
+			        background-color: rgba(244, 157, 35, 0.1);
+			      }
+			
+			      /* --- TABLE OF CONTENTS --- */
+			      .toc-title {
+			        border: none;
+			        text-align: center;
+			        font-size: 36px;
+			        display: block;
+			      }
+			
+			      .toc-title::before {
+			        display: none;
+			      }
+			
+			      .toc-list {
+			        list-style: none;
+			        max-width: 600px;
+			        width: 100%;
+			        margin: 0 auto;
+			      }
+			
+			      .toc-item {
+			        margin: 0;
+			        border-bottom: 1px solid #eee;
+			      }
+			
+			      .toc-item a {
+			        display: flex;
+			        /* CHANGED: Replaced 'space-between' with 'flex-start' and added gap */
+			        justify-content: flex-start;
+			        align-items: center;
+			        gap: 15px; /* Adds consistent space between number and text */
+			        padding: 12px 0;
+			        text-decoration: none;
+			        font-weight: 500;
+			      }
+			
+			      .toc-item a:hover {
+			        color: var(--aw-orange);
+			        background: transparent;
+			        padding-left: 5px;
+			      }
+			
+			      .toc-sub-item {
+			        margin-left: 30px;
+			        font-size: 0.95em;
+			        border-bottom: 1px dotted #eee;
+			      }
+			
+			      .toc-sub-item a {
+			        color: #666;
+			        font-weight: 400;
+			        /* Ensure sub-items align left too */
+			        display: block;
+			        padding: 8px 0;
+			        text-decoration: none;
+			      }
+			
+			      .toc-sub-item a:hover {
+			        color: var(--aw-orange);
+			      }
+			
+			      .toc-number {
+			        color: var(--aw-orange);
+			        font-weight: 700;
+			        /* Fixed width so titles align perfectly vertically */
+			        min-width: 25px;
+			        text-align: left;
+			      }
+			
+			      .code-block {
+			        background: #f8f9fa;
+			        border: 1px solid #e0e0e0;
+			        border-left: 4px solid var(--aw-green);
+			        border-radius: 4px;
+			        margin: 25px 0;
+			        position: relative;
+			      }
+			
+			      .code-label {
+			        position: absolute;
+			        top: 0;
+			        right: 0;
+			        background: var(--aw-green);
+			        color: white;
+			        padding: 4px 10px;
+			        font-size: 11px;
+			        font-weight: bold;
+			        border-bottom-left-radius: 4px;
+			      }
+			
+			      pre {
+			        padding: 20px;
+			        overflow-x: auto;
+			        font-family: 'Consolas', 'Monaco', monospace;
+			        font-size: 13px;
+			        line-height: 1.5;
+			        color: #333;
+			      }
+			
+			      code {
+			        background: #f4f4f4;
+			        padding: 2px 5px;
+			        border-radius: 3px;
+			        font-family: 'Consolas', monospace;
+			        font-size: 0.9em;
+			        color: #c7254e;
+			      }
+			
+			      /* --- TABLES --- */
+			      table {
+			        width: 100%;
+			        border-collapse: collapse;
+			        margin: 25px 0;
+			        font-size: 0.9rem;
+			        table-layout: fixed;
+			        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+			      }
+			
+			      th {
+			        background: var(--aw-dark-green);
+			        color: white;
+			        padding: 12px 15px;
+			        text-align: left;
+			        font-weight: 600;
+			      }
+			
+			      td {
+			        padding: 10px 15px;
+			        border-bottom: 1px solid #e0e0e0;
+			        vertical-align: top;
+			        word-wrap: break-word;
+			        overflow-wrap: break-word;
+			      }
+			
+			      tr:nth-child(even) {
+			        background-color: #fcfcfc;
+			      }
+			
+			      /* --- INFO BOXES --- */
+			      .box {
+			        padding: 15px 20px;
+			        margin: 20px 0;
+			        border-radius: 4px;
+			        border-left-width: 5px;
+			        border-left-style: solid;
+			      }
+			
+			      .info-box {
+			        background: #e8f5e9;
+			        border-left-color: var(--aw-green);
+			        color: #1b5e20;
+			      }
+			
+			      .warning-box {
+			        background: #fff3e0;
+			        border-left-color: var(--aw-orange);
+			        color: #e65100;
+			      }
+			
+			      .critical-box {
+			        background: #ffebee;
+			        border-left-color: #d32f2f;
+			        color: #b71c1c;
+			      }
+			
+			      .box-title {
+			        font-weight: 700;
+			        margin-bottom: 5px;
+			        display: block;
+			        font-size: 0.9rem;
+			      }
+			
+			      /* --- RESPONSIVE: NARROW / PHONE LAYOUT ---
+			         The A4 'sheet' metaphor needs room to work. Below 700px the sheets go
+			         full-bleed, spacing and type scale down, and every fixed width is
+			         released so nothing is clipped or side-scrolled. */
+			      @media screen and (max-width: 700px) {
+			        body {
+			          background: #ffffff;
+			        }
+			
+			        .page {
+			          width: 100%;
+			          max-width: 100%;
+			          min-height: 0;
+			          margin: 0 0 10px 0;
+			          padding: 22px 16px;
+			          box-shadow: none;
+			          border-bottom: 1px solid #e3e3e3;
+			        }
+			
+			        .cover-page {
+			          border-top-width: 10px;
+			          border-bottom-width: 10px;
+			          padding-top: 40px;
+			          padding-bottom: 40px;
+			        }
+			
+			        .logo-container {
+			          margin-bottom: 24px;
+			        }
+			
+			        .cover-title {
+			          font-size: 26px;
+			          margin-bottom: 12px;
+			        }
+			
+			        .cover-subtitle {
+			          font-size: 16px;
+			          margin-bottom: 26px;
+			          padding-bottom: 8px;
+			        }
+			
+			        h1 {
+			          font-size: 21px;
+			          margin: 26px 0 14px 0;
+			        }
+			
+			        h1::before {
+			          height: 21px;
+			          margin-right: 9px;
+			        }
+			
+			        h2 {
+			          font-size: 17px;
+			          margin: 20px 0 10px 0;
+			        }
+			
+			        p,
+			        li {
+			          text-align: left; /* justified text rivers badly at this width */
+			          font-size: 14px;
+			        }
+			
+			        /* the colgroup proportions still read well at this width, so keep the
+			           fixed layout and let long identifiers break inside their own cell */
+			        table {
+			          font-size: 0.78rem;
+			          box-shadow: none;
+			          margin: 18px 0;
+			        }
+			
+			        th,
+			        td {
+			          padding: 8px 9px;
+			          /* 'anywhere' (unlike 'break-word') also shrinks min-content width,
+			             which is what stops long identifiers widening the whole table */
+			          overflow-wrap: anywhere;
+			        }
+			
+			        code {
+			          overflow-wrap: anywhere;
+			        }
+			
+			        .box {
+			          padding: 12px 14px;
+			          margin: 16px 0;
+			        }
+			      }
+			
+			      @media screen and (max-width: 700px) {
+			        .cover-meta {
+			          padding: 16px;
+			        }
+			
+			        .cover-meta div {
+			          font-size: 14px;
+			          margin: 8px 0;
+			        }
+			
+			        /* the 120px label gutter leaves no room for its value on a phone */
+			        .label {
+			          display: block;
+			          width: auto;
+			          margin-bottom: 2px;
+			        }
+			
+			        .toc-title {
+			          font-size: 26px;
+			        }
+			
+			        .toc-sub-item {
+			          margin-left: 14px;
+			        }
+			
+			        pre {
+			          padding: 14px;
+			          font-size: 11px;
+			          /* wrapping beats a horizontal swipe gesture nested inside a visual */
+			          white-space: pre-wrap;
+			          overflow-wrap: anywhere;
+			        }
+			
+			        /* the floating corner label overlaps the first code line when narrow */
+			        .code-label {
+			          position: static;
+			          display: block;
+			          width: 100%;
+			          border-radius: 0;
+			          text-align: right;
+			        }
+			
+			        .code-block {
+			          margin: 18px 0;
+			        }
+			      }
+			
+			      @media print {
+			        body {
+			          background: white;
+			        }
+			        .page {
+			          margin: 0;
+			          box-shadow: none;
+			          width: 100%;
+			          max-width: 100%;
+			          min-height: auto;
+			          padding: 20px 40px;
+			          page-break-after: always;
+			        }
+			        * {
+			          -webkit-print-color-adjust: exact !important;
+			          print-color-adjust: exact !important;
+			        }
+			        .code-block,
+			        table,
+			        .box {
+			          page-break-inside: avoid;
+			        }
+			        a {
+			          text-decoration: none;
+			        }
+			      }
+			    </style>
+			  </head>
+			  <body>
+			    <div class='page cover-page'>
+			      <div class='logo-container'>
+			        <img src='" & image & "' alt='AdventureWorks Logo' />
+			      </div>
+			
+			      <div class='cover-title'>Global Sales Performance 2015–2017</div>
+			      <div class='cover-subtitle'>Technical Documentation and Handover</div>
+			
+			      <div class='cover-meta'>
+			        <div><span class='label'>Date:</span> November 17, 2026</div>
+					<div><span class='label'>Author:</span> Giorgia Faedda</div>
+			        <div>
+			          <span class='label'>Subject:</span> Architecture overview and schema
+			          definitions
+			        </div>
+			      </div>
+			    </div>
+			
+			    <div class='page toc-page'>
+			      <h1 class='toc-title'>Table of contents</h1>
+			      <ul class='toc-list'>
+			        <li class='toc-item'>
+			          <a href='#section1'
+			            ><span class='toc-number'>1.</span> Introduction</a
+			          >
+			        </li>
+			        <li class='toc-item'>
+			          <a href='#section2'
+			            ><span class='toc-number'>2.</span> Data architecture and model
+			            overview</a
+			          >
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section2-1'>2.1 Relationships</a>
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section2-2'>2.2 Security and privacy</a>
+			        </li>
+			        <li class='toc-item'>
+			          <a href='#section3'
+			            ><span class='toc-number'>3.</span> Power Query (ETL) layer</a
+			          >
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section3-1'>3.1 Data source configuration</a>
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section3-2'>3.2 Key transformations (M code highlights)</a>
+			        </li>
+			        <li class='toc-item'>
+			          <a href='#section4'
+			            ><span class='toc-number'>4.</span> Table definitions and calculated
+			            columns</a
+			          >
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section4-1'>4.1 Fact tables</a>
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section4-2'>4.2 Dimension tables</a>
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section4-3'>4.3 Analytical helper tables</a>
+			        </li>
+			        <li class='toc-item'>
+			          <a href='#section5'
+			            ><span class='toc-number'>5.</span> DAX measures and calculations</a
+			          >
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section5-1'>5.1 Base aggregations</a>
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section5-2'>5.2 Counting and ratios</a>
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section5-3'>5.3 Time intelligence</a>
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section5-4'>5.4 Fixed Pareto and ranking measures</a>
+			        </li>
+			        <li class='toc-sub-item'>
+			          <a href='#section5-5'>5.5 Concentration and dynamic Pareto measures</a>
+			        </li>
+			        <li class='toc-item'>
+			          <a href='#section6'
+			            ><span class='toc-number'>6.</span> Conclusions and recommendations</a
+			          >
+			        </li>
+			      </ul>
+			    </div>
+			
+			    <div class='page'>
+			      <h1 id='section1'>1. Introduction</h1>
+			      <p>
+			        This technical reference describes the AdventureWorks report for January 2015–June 2017: sales, customer demographics, products and returns. Two fact tables share dimensions, with a category/subcategory snowflake for products.
+			      </p>
+			      <p>
+			        The system allows for historical analysis (2015–2017), geographical
+			        breakdowns, and advanced Pareto analysis of product performance.
+			      </p>
+			
+			      <h1 id='section2'>2. Data architecture and model overview</h1>
+			      <p>
+			        The shared dimensions support consistent filtering across sales and returns. Explicit measures define the calculations. Query performance still depends on the measures, filters and data volume; the model layout alone does not guarantee it.
+			      </p>
+			
+			      <h2 id='section2-1'>2.1 Relationships</h2>
+			      <p>
+			        The model consists of two Fact tables (<code>Fact_Sales</code>,
+			        <code>Fact_Returns</code>) surrounded by six Dimension tables.
+			      </p>
+			
+			      <h3>Active relationships</h3>
+			      <table>
+			        <colgroup>
+			          <col style='width: 40%' />
+			          <col style='width: 40%' />
+			          <col style='width: 20%' />
+			        </colgroup>
+			        <tr>
+			          <th>From Table[Column]</th>
+			          <th>To Table[Column]</th>
+			          <th>Type</th>
+			        </tr>
+			        <tr>
+			          <td>Fact_Sales [ProductKey]</td>
+			          <td>Dim_Products [ProductKey]</td>
+			          <td>Many-to-One</td>
+			        </tr>
+			        <tr>
+			          <td>Fact_Sales [CustomerKey]</td>
+			          <td>Dim_Customers [CustomerKey]</td>
+			          <td>Many-to-One</td>
+			        </tr>
+			        <tr>
+			          <td>Fact_Sales [TerritoryKey]</td>
+			          <td>Dim_Territories [SalesTerritoryKey]</td>
+			          <td>Many-to-One</td>
+			        </tr>
+			        <tr>
+			          <td>Fact_Sales [OrderDate]</td>
+			          <td>Dim_Calendar [Date]</td>
+			          <td>Many-to-One</td>
+			        </tr>
+			        <tr>
+			          <td>Fact_Returns [ProductKey]</td>
+			          <td>Dim_Products [ProductKey]</td>
+			          <td>Many-to-One</td>
+			        </tr>
+			        <tr>
+			          <td>Fact_Returns [TerritoryKey]</td>
+			          <td>Dim_Territories [SalesTerritoryKey]</td>
+			          <td>Many-to-One</td>
+			        </tr>
+			        <tr>
+			          <td>Fact_Returns [ReturnDate]</td>
+			          <td>Dim_Calendar [Date]</td>
+			          <td>Many-to-One</td>
+			        </tr>
+			        <tr>
+			          <td>Dim_Products [ProductSubcategoryKey]</td>
+			          <td>Dim_Product_Subcategories [ProductSubcategoryKey]</td>
+			          <td>Many-to-One</td>
+			        </tr>
+			        <tr>
+			          <td>Dim_Product_Subcategories [ProductCategoryKey]</td>
+			          <td>Dim_Product_Categories [ProductCategoryKey]</td>
+			          <td>Many-to-One</td>
+			        </tr>
+			      </table>
+			
+			      <h3>Inactive relationships</h3>
+			      <ul>
+			        <li>
+			          <code>Fact_Sales[StockDate] → Dim_Calendar[Date]</code> is inactive and unused by current measures. Stock dates span 2001–2004, outside the retained 2015–June 2017 calendar. This path cannot support stock-date analysis. Establish what the source dates mean before considering a separate stock-date calendar; do not shift them to fit the sales period.
+			        </li>
+			      </ul>
+			
+			      <h2 id='section2-2'>2.2 Security and privacy</h2>
+			
+			      <h3>Row-level security (RLS)</h3>
+			      <p>
+			        Three read-only roles filter <code>Dim_Territories[Continent]</code>. The filters reach <code>Fact_Sales</code> and <code>Fact_Returns</code>. They do not restrict the customer dimension or rewrite the static global Executive Summary. This fictional demonstration intentionally shares that historical summary across roles; it is not a region-only view of every model object.
+			      </p>
+			      <table>
+			        <colgroup>
+			          <col style='width: 30%' />
+			          <col style='width: 70%' />
+			        </colgroup>
+			        <tr>
+			          <th>Role</th>
+			          <th>Filter applied</th>
+			        </tr>
+			        <tr>
+			          <td>Europe</td>
+			          <td><code>Dim_Territories[Continent] = ""Europe""</code></td>
+			        </tr>
+			        <tr>
+			          <td>North America</td>
+			          <td><code>Dim_Territories[Continent] = ""North America""</code></td>
+			        </tr>
+			        <tr>
+			          <td>Pacific</td>
+			          <td><code>Dim_Territories[Continent] = ""Pacific""</code></td>
+			        </tr>
+			      </table>
+			      <p>
+			        <code>Dim_Products</code> and all 18,148 rows in <code>Dim_Customers</code> remain queryable under each geographic role. Hiding fields does not prevent access. Test each role with <strong>Modeling → View as</strong>; Service role membership and workspace permissions require separate validation.
+			      </p>
+			      <div class='box info-box'>
+			        <span class='box-title'>Security boundary</span>
+			        These roles demonstrate regional fact filtering. They do not control physical data residency or establish regulatory compliance. Before using real data, define who may query customer details and global summaries, then remove unnecessary fields or apply appropriate table/column security.
+			      </div>
+			
+			      <h3>Personal data in Dim_Customers</h3>
+			      <p>
+			        The customer source includes names, email addresses and birth dates. <code>Prefix</code>, <code>FirstName</code>, <code>LastName</code>, <code>EmailAddress</code>, <code>DomainName</code> and <code>BirthDate</code> are hidden for field-list clarity. Customer Detail binds to <code>Customer Display</code>, which distinguishes duplicate names. <code>FullName</code> supports that label; <code>CustomerAge</code> still reads exact <code>BirthDate</code> through <code>RELATED</code>.
+			      </p>
+			      <div class='box warning-box'>
+			        <span class='box-title'>Preserve dependencies when minimizing data</span>
+			        For a real-data migration, compute age at each order date and its band upstream while exact birth dates are available. Retain CustomerKey and choose a suitable display label before removing raw personal fields. Replace the CustomerAge, Age Group, Age Group Sort, FullName and Customer Display dependencies together, including their Power Query steps. Test birthday boundaries and age sorting. A birth-year band cannot reproduce exact age at purchase.
+			      </div>
+			    </div>
+			
+			    <div class='page'>
+			      <h1 id='section3'>3. Power Query (ETL) layer</h1>
+			
+			      <h2 id='section3-1'>3.1 Data source configuration</h2>
+			      <p>The report reads the CSV files from one local folder, set by the DataFolderPath parameter.</p>
+			      <ul>
+			        <li>
+			          <strong>Source:</strong> CSV extracts of the Microsoft AdventureWorks
+			          sample dataset, saved to a local folder.
+			        </li>
+			        <li>
+			          <strong>Mechanism:</strong> The report uses helper queries (Transform
+			          File, Sample File) to iterate through the folder and combine CSV
+			          files, specifically for the Sales data which spans multiple years
+			          (2015, 2016, 2017).
+			        </li>
+			      </ul>
+			
+			
+			<h3>Refresh and data-version contract</h3>
+			<p>In Desktop, open <strong>Transform data → Manage Parameters → DataFolderPath</strong>, set the local source folder, then Close &amp; Apply and refresh. The parameter is defined in <code>definition/expressions.tmdl</code>. Use exactly one copy of each required filename in the folder tree: the current loader searches subfolders. Duplicate sales filenames can duplicate imports; ambiguous dimension filenames can fail selection. The sales whitelist accepts only 2015, 2016 and 2017. New years require an explicit loader change.</p>
+			<p>CSV files use comma delimiters, headers and Windows-1252 encoding. Preserve these column names and their order; parse dates in <code>en-US</code> month/day/year format. The existing queries apply column types, but do not enforce all source key, quantity and date-coverage checks.</p>
+			<table><tr><th>Required file</th><th>Source columns, in order</th></tr>
+			<tr><td>AdventureWorks_Calendar.csv</td><td>Date</td></tr>
+			<tr><td>AdventureWorks_Customers.csv</td><td>CustomerKey, Prefix, FirstName, LastName, BirthDate, MaritalStatus, Gender, EmailAddress, AnnualIncome, TotalChildren, EducationLevel, Occupation, HomeOwner</td></tr>
+			<tr><td>AdventureWorks_Product_Categories.csv</td><td>ProductCategoryKey, CategoryName</td></tr>
+			<tr><td>AdventureWorks_Product_Subcategories.csv</td><td>ProductSubcategoryKey, SubcategoryName, ProductCategoryKey</td></tr>
+			<tr><td>AdventureWorks_Products.csv</td><td>ProductKey, ProductSubcategoryKey, ProductSKU, ProductName, ModelName, ProductDescription, ProductColor, ProductSize, ProductStyle, ProductCost, ProductPrice</td></tr>
+			<tr><td>AdventureWorks_Returns.csv</td><td>ReturnDate, TerritoryKey, ProductKey, ReturnQuantity</td></tr>
+			<tr><td>AdventureWorks_Sales_2015.csv</td><td>OrderDate, StockDate, OrderNumber, ProductKey, CustomerKey, TerritoryKey, OrderLineItem, OrderQuantity</td></tr>
+			<tr><td>AdventureWorks_Sales_2016.csv</td><td>OrderDate, StockDate, OrderNumber, ProductKey, CustomerKey, TerritoryKey, OrderLineItem, OrderQuantity</td></tr>
+			<tr><td>AdventureWorks_Sales_2017.csv</td><td>OrderDate, StockDate, OrderNumber, ProductKey, CustomerKey, TerritoryKey, OrderLineItem, OrderQuantity</td></tr>
+			<tr><td>AdventureWorks_Territories.csv</td><td>SalesTerritoryKey, Region, Country, Continent</td></tr>
+			</table>
+			<p>Before accepting a data version, check unique nonblank dimension keys, the sales <code>(OrderNumber, OrderLineItem)</code> key, relationship matches, numeric quantities and order/return date coverage. Sales grain is one source order line; returns are source records without order or customer identifiers. Key uniqueness was checked in this sample, not enforced as a refresh constraint.</p>
+			<p>For the historical version, reconcile 56,046 sales lines, 25,164 orders, 84,174 sold units, 1,828 returned units and $24,914,586.8193 catalog-priced revenue. The calendar has 912 contiguous dates. Refresh <code>HTML_Table</code> and confirm <code>EVALUATE ROW(&quot;n&quot;, COUNTROWS(HTML_Table))</code> returns 1. A successful row count does not reconcile the literal executive figures automatically.</p>
+			<h3>Metric contract</h3>
+			<ul>
+			<li>Revenue is OrderQuantity × catalog ProductPrice; cost uses catalog ProductCost. Gross profit excludes refunds, discounts, return handling and operating costs.</li>
+			<li>Return Rate is returned units / sold units within the selected period, product and territory. It is an activity ratio, not a matched sales-cohort return probability. Customer and demographic return analysis is unsupported: those filters reduce sales without filtering returns.</li>
+			<li>Return Transactions counts nonblank ReturnQuantity records. The source does not independently identify distinct return events or shipments.</li>
+			<li>Total Customers counts distinct buyers in Fact_Sales. Total Orders counts distinct order numbers and is nonadditive across categories. Order Lines is additive and is the Explorer's order metric.</li>
+			<li>Returned Value is ReturnQuantity × catalog ProductPrice, an estimate on the same basis as revenue; actual refunds are not recorded. Median Revenue Per Customer is the middle buyer's revenue in the current filter: $540 across all dates, against a $1,431 average.</li>
+			<li>Static Pareto charts use positive-revenue products/models, descending revenue order and cumulative revenue. Lorenz uses ascending sold-product order. The threshold accepts one 50%–95% selection; empty populations or ambiguous external threshold filters return blank. With no threshold filter, the default is 80%.</li>
+			<li>TOPN includes ties at the cutoff, so a filtered top-20 set can contain more than 20 products/models. The full-period top-20 result contains exactly 20; an exact-count contract would require a deterministic secondary key.</li>
+			</ul>
+			<h3>Handover checks and Service deployment</h3>
+			<p>After reopening the saved project, verify descending Pareto curves end at 100%, tooltips agree with their lines, unsold categories are absent, Components/empty dates show no required-product count, and the threshold selector permits one choice. At global 80% revenue, expect 36 of 130 products. Inspect the HTML pages, KPI directions, drill-through, tooltip and table formatting in Desktop.</p>
+			<p>The Executive Summary is intentionally shared global reference material for January 2015–June 2017. Refreshing source data does not rewrite it. To publish a summary for another period or data version, reconcile every figure and denominator against the refreshed model, revise the narrative and scope/date labels, refresh HTML_Table, and inspect all three HTML pages.</p>
+			<p>Before a real-data Service deployment, assign a refresh/security owner, configure source and gateway access where required, set deployment parameters and role membership, test workspace permissions, and record a successful refresh and role test. Customer-level isolation and the stock-date analysis path are not provided by this demonstration. Test larger populations and cold-cache visual performance before scaling.</p>
+			<p>Q&amp;A is not a report feature promoted here. Microsoft schedules its retirement for December 2026; avoid new synonym work without a separately defined use case and migration plan. See <a href='https://learn.microsoft.com/en-us/power-bi/explore-reports/end-user-q-and-a'>Microsoft's Q&amp;A lifecycle notice</a>.</p>
+			
+			      <h2 id='section3-2'>3.2 Key transformations (M code highlights)</h2>
+			
+			      <h3>Dim_Customers</h3>
+			      <p><strong>Data Type Conversion & Standardization:</strong></p>
+			      <ul>
+			        <li><code>BirthDate</code> converted to Date.</li>
+			        <li>
+			          <code>AnnualIncome</code> cleaned of '$' symbols and converted to
+			          Currency.
+			        </li>
+			        <li>
+			          <code>Prefix</code>, <code>FirstName</code>, and
+			          <code>LastName</code> are capitalized using <code>Text.Proper</code>.
+			        </li>
+			      </ul>
+			
+			      <div class='box info-box'>
+			        <span class='box-title'>New columns created</span>
+			        <strong>FullName:</strong> Concatenation of Prefix, First, and Last
+			        Name.<br />
+			        <strong>DomainName:</strong> Extracted from EmailAddress (text between
+			        '@' and '.').
+			      </div>
+			
+			      <h3>Dim_Products</h3>
+			      <ul>
+			        <li>
+			          <code>ProductCost</code> and <code>ProductPrice</code> typed as
+			          Currency.
+			        </li>
+			        <li>
+			          <code>ProductCode</code> extracted from <code>ProductSKU</code> (text
+			          before the second '-' when present, using zero-based occurrence index 1; values such as BB-9108 remain unchanged).
+			        </li>
+			        <li>
+			          <code>DiscountPrice</code> calculated as
+			          <code>[ProductPrice] * 0.9</code>.
+			        </li>
+			      </ul>
+			
+			      <h3>Dim_Calendar</h3>
+			      <ul>
+			        <li>Derived from <code>AdventureWorks_Calendar.csv</code>.</li>
+			        <li>
+			          Includes transformations to generate Day Name, Start of Week (Monday),
+			          Start of Month, Month Name, and Year columns.
+			        </li>
+			      </ul>
+			    </div>
+			
+			    <div class='page'>
+			      <h1 id='section4'>4. Table definitions and calculated columns</h1>
+			
+			      <h2 id='section4-1'>4.1 Fact tables</h2>
+			
+			      <h3>Fact_Sales</h3>
+			      <p>Contains transactional sales data.</p>
+			
+			      <div class='box info-box'>
+			        <span class='box-title'>Calculated column: CustomerAge</span>
+			        Calculates the customer's age at the time of the order.
+			      </div>
+			
+			      <div class='code-block'>
+			        <div class='code-label'>DAX</div>
+			        <pre>
+			CustomerAge = 
+			YEAR ( Fact_Sales[OrderDate] ) 
+			    - YEAR ( RELATED ( Dim_Customers[BirthDate] ) )
+			    + IF ( 
+			        DATE ( 
+			            2000, 
+			            MONTH ( Fact_Sales[OrderDate] ), 
+			            DAY ( Fact_Sales[OrderDate] ) 
+			        ) 
+			        < DATE ( 
+			            2000, 
+			            MONTH ( RELATED ( Dim_Customers[BirthDate] ) ), 
+			            DAY ( RELATED ( Dim_Customers[BirthDate] ) ) 
+			        ), 
+			        -1, 
+			        0 
+			    )</pre
+			        >
+			      </div>
+			
+			      <div class='box info-box'>
+			        <span class='box-title'>Calculated column: Age Group</span>
+			        Buckets the CustomerAge into textual groups (for example '30-39' and '40-49').
+			        The Unknown band cannot occur today: a blank birth date gives an age of about 117,
+			        which falls in 70+. No birth date is blank in this data.
+			      </div>
+			
+			      <div class='code-block'>
+			        <div class='code-label'>DAX</div>
+			        <pre>
+			Age Group =
+			VAR CurrentAge = Fact_Sales[CustomerAge]
+			RETURN
+			SWITCH( TRUE(),
+			    ISBLANK(CurrentAge), ""Unknown"",    -- Unreachable: CustomerAge is never blank
+			    CurrentAge &lt; 20, ""Under 20"",
+			    CurrentAge &lt; 30, ""20-29"",           -- Automatically implies &gt;= 20
+			    CurrentAge &lt; 40, ""30-39"",           -- Automatically implies &gt;= 30
+			    CurrentAge &lt; 50, ""40-49"",
+			    CurrentAge &lt; 60, ""50-59"",
+			    CurrentAge &lt; 70, ""60-69"",
+			    ""70+""
+			)</pre
+			        >
+			      </div>
+			
+			      <h3>Fact_Returns</h3>
+			      <p>
+			        Contains data regarding returned items, linked by Date, Territory, and
+			        Product.
+			      </p>
+			
+			      <h2 id='section4-2'>4.2 Dimension tables</h2>
+			      <ul>
+			        <li>
+			          <strong>Dim_Territories:</strong> Contains a geographic hierarchy:
+			          Continent → Country → Region.
+			        </li>
+			        <li>
+			          <strong>Dim_Calendar:</strong> Includes a Date Hierarchy (Year → Month
+			          → Week → Date) and a calculated column
+			          <code>Start of Quarter</code> using <code>STARTOFQUARTER</code>.
+			        </li>
+			        <li>
+			          <strong>Dim_Customers:</strong> Carries the calculated column
+			          <code>Customer Display</code>, which appends
+			          <code>(#CustomerKey)</code> to the customer name only when several
+			          customers share that name (38 pairs in this data). Customer-level
+			          tables built on it therefore never merge two distinct people into a
+			          single row.
+			        </li>
+			        <li>
+			          <strong>Measure Table:</strong> A dedicated empty table used solely to
+			          organize DAX measures.
+			        </li>
+			      </ul>
+			
+			      <h2 id='section4-3'>4.3 Analytical helper tables</h2>
+			      <p>
+			        Five calculated tables support the concentration analysis. All five are
+			        <strong>disconnected</strong> — they have no relationship to any other
+			        table, so filtering them changes what the measures return without
+			        filtering the fact tables. That is what lets a single chart respond to a
+			        selector.
+			      </p>
+			      <table>
+			        <colgroup>
+			          <col style='width: 30%' />
+			          <col style='width: 70%' />
+			        </colgroup>
+			        <tr>
+			          <th>Table</th>
+			          <th>Purpose</th>
+			        </tr>
+			        <tr>
+			          <td><code>ABC_Class</code></td>
+			          <td>
+			            Cut-off bands (A / B / C) used to classify products by their share
+			            of cumulative revenue on the Revenue Concentration page (Lorenz &amp; Gini analysis).
+			          </td>
+			        </tr>
+			        <tr>
+			          <td><code>'Lorenz Axis'</code></td>
+			          <td>
+			            The horizontal axis of the Lorenz curve on the Revenue Concentration page:
+			            201 steps from 0% to 100% of sold products, half a percentage point apart.
+			            Because the steps are shares rather than product names, the axis always runs
+			            from 0% to 100% whatever the filters, and the chart fits its frame without scrolling.
+			          </td>
+			        </tr>
+			        <tr>
+			          <td><code>X_Axis</code></td>
+			          <td>
+			            A plain number sequence 1…N (N = number of products). It is the
+			            horizontal axis of the Concentration Explorer chart: position 10 means
+			            'the ten biggest products so far'. Because it is a number rather
+			            than a list of ~130 product names, the axis stays readable and the
+			            curves of different continents can be laid over each other.
+			          </td>
+			        </tr>
+			        <tr>
+			          <td><code>Metric</code></td>
+			          <td>
+			            The four choices offered by the metric selector: Total Revenue,
+			            Gross Profit, Quantity Sold, Order Lines. Every one of them is
+			            additive across products, which a cumulative Pareto curve requires
+			            — a distinct count such as <code>Total Orders</code> would count an
+			            order once per product it contains and push the curve past 100%.
+			          </td>
+			        </tr>
+			        <tr>
+			          <td><code>'Pareto Threshold'</code></td>
+			          <td>
+			            A what-if parameter running from 50% to 95% in 5-point steps. The formula's
+			            1.00 end point is dropped by rounding, so 95% is the last step. It drives
+			            the two threshold figures in the card on the Concentration Explorer page.
+			          </td>
+			        </tr>
+			      </table>
+			
+			      <p>
+			        <strong>One further table sits outside the analytical model.</strong>
+			        <code>HTML_Table</code> is a one-row scaffold whose three
+			        calculated columns — <code>HTML Docs</code>, <code>HTML Results</code>
+			        and <code>Animated Title</code> — each return the complete HTML for one
+			        report page, rendered by the <code>htmlContent</code> custom visual on
+			        the Technical Documentation, Executive Summary and Title pages. It
+			        is a one-row DAX calculated table, so it needs no data source; an earlier version read a PDF from
+			        the data folder, which tied refresh to a file unrelated to the analysis.
+			      </p>
+			
+			      <div class='code-block'>
+			        <div class='code-label'>DAX - Calculated tables</div>
+			        <pre>
+			X_Axis =
+			SELECTCOLUMNS (
+			    GENERATESERIES ( 1, DISTINCTCOUNT ( Dim_Products[ProductName] ) ),
+			    ""X"", [Value]
+			)
+			
+			Metric =
+			SELECTCOLUMNS (
+			    { ""Total Revenue"", ""Gross Profit"", ""Quantity Sold"", ""Order Lines"" },
+			    ""Measure"", [Value]
+			)
+			
+			'Pareto Threshold' = GENERATESERIES ( 0.50, 1.00, 0.05 )
+			
+			'Lorenz Axis' =
+			SELECTCOLUMNS (
+			    GENERATESERIES ( 0, 200, 1 ),
+			    ""Share of Products"", [Value] / 200
+			)</pre
+			        >
+			      </div>
+			    </div>
+			
+			    <div class='page'>
+			      <h1 id='section5'>5. DAX measures and calculations</h1>
+			      <p>All measures are housed in the <strong>Measure Table</strong>.</p>
+			
+			      <h2 id='section5-1'>5.1 Base aggregations</h2>
+			
+			      <div class='code-block'>
+			        <div class='code-label'>DAX - Base Measures</div>
+			        <pre>
+			Quantity Sold = SUM ( 'Fact_Sales'[OrderQuantity] )
+			
+			Total Cost = 
+			SUMX (
+			    Fact_Sales,
+			    Fact_Sales[OrderQuantity] * RELATED ( Dim_Products[ProductCost] )
+			)
+			
+			Total Revenue = 
+			SUMX (
+			    Fact_Sales,
+			    Fact_Sales[OrderQuantity] * RELATED ( Dim_Products[ProductPrice] )
+			)
+			
+			Gross Profit = [Total Revenue] - [Total Cost]
+			
+			Return Transactions = COUNT ( Fact_Returns[ReturnQuantity] )
+			
+			Quantity Returned = SUM ( Fact_Returns[ReturnQuantity] )
+			
+			Returned Value =
+			SUMX (
+			    Fact_Returns,
+			    Fact_Returns[ReturnQuantity] * RELATED ( Dim_Products[ProductPrice] )
+			)</pre
+			        >
+			      </div>
+			
+			      <h2 id='section5-2'>5.2 Counting and ratios</h2>
+			
+			      <div class='code-block'>
+			        <div class='code-label'>DAX - Counting Measures</div>
+			        <pre>
+			Total Customers = DISTINCTCOUNT ( Fact_Sales[CustomerKey] )
+			
+			Total Orders = DISTINCTCOUNT ( Fact_Sales[OrderNumber] )
+			
+			Return Rate =
+			DIVIDE (
+			    [Quantity Returned],
+			    [Quantity Sold]
+			)
+			
+			Revenue Per Customer = DIVIDE ( [Total Revenue], [Total Customers] )
+			
+			Median Revenue Per Customer =
+			MEDIANX ( VALUES ( Fact_Sales[CustomerKey] ), [Total Revenue] )</pre
+			        >
+			      </div>
+			
+			      <h2 id='section5-3'>5.3 Time intelligence</h2>
+			
+			      <div class='code-block'>
+			        <div class='code-label'>DAX - Time Intelligence</div>
+			        <pre>
+			Previous Month Revenue = 
+			CALCULATE (
+			    [Total Revenue],
+			    DATEADD ( Dim_Calendar[Date], -1, MONTH )
+			)
+			
+			Previous Month Orders = 
+			CALCULATE (
+			    [Total Orders],
+			    DATEADD ( Dim_Calendar[Date], -1, MONTH )
+			)
+			
+			Previous Month Returns = 
+			CALCULATE (
+			    [Return Transactions],
+			    DATEADD ( Dim_Calendar[Date], -1, MONTH )
+			)
+			
+			Previous Month Return Rate =
+			CALCULATE (
+			    [Return Rate],
+			    DATEADD ( Dim_Calendar[Date], -1, MONTH )
+			)</pre
+			        >
+			      </div>
+			    </div>
+			
+			    <div class='page'>
+			      <h2 id='section5-4'>5.4 Fixed Pareto and ranking measures</h2>
+			      <p>These measures support the Pareto analysis visual (80/20 rule). A separate Concentration Explorer page (a dynamic Pareto analysis) draws the cumulative curve on a continuous 1…N axis using WINDOW/ORDERBY, with a metric selector (revenue, gross profit, quantity, order lines) and a what-if threshold parameter, so concentration can be compared across continents at any cut-off, not only 80%. <code>TopN Sales Cum</code> and <code>Pareto %</code> are retained as the reference fixed-Top-20 implementation; the cumulative curve actually drawn in the report plots <code>Cumulative Revenue %</code>.</p>
+			
+			      <div class='box info-box'>
+			        <span class='box-title'>TopN Sales Cum</span>
+			        Calculates cumulative sales for the top products.
+			      </div>
+			
+			      <div class='code-block'>
+			        <div class='code-label'>DAX</div>
+			        <pre>
+			TopN Sales Cum =
+			VAR CurrentProductRevenue = [Total Revenue]
+			VAR Top20Products =
+			    TOPN (
+			        20,
+			        ALLSELECTED ( Dim_Products[ProductName] ),
+			        [Total Revenue], DESC
+			    )
+			VAR CumulativeRevenue =
+			    CALCULATE (
+			        [Total Revenue],
+			        FILTER ( Top20Products, [Total Revenue] >= CurrentProductRevenue )
+			    )
+			RETURN
+			    CumulativeRevenue</pre
+			        >
+			      </div>
+			
+			      <div class='box info-box'>
+			        <span class='box-title'>Cumulative Revenue %</span>
+			        The running share of revenue reached once the products are ranked
+			        best-seller first; this is what the Pareto curve plots and what the ABC
+			        class reads. The population clears every product-level filter with
+			        <code>REMOVEFILTERS</code>, so the curve follows date and territory filters,
+			        but a drillthrough cannot shrink the ranking by carrying its product, model
+			        or category. The item's own revenue is read from that population, and the
+			        measure is blank on rows that are not a single product.
+			        The tiebreak on the product name stops two products with identical
+			        revenue from both claiming the same rank.
+			      </div>
+			
+			      <div class='code-block'>
+			        <div class='code-label'>DAX</div>
+			        <pre>
+			Cumulative Revenue % =
+			VAR CurrentName = SELECTEDVALUE ( Dim_Products[ProductName] )
+			VAR Population =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ProductName] ),
+			            ""@Rev"", CALCULATE ( [Total Revenue] )
+			        ),
+			        REMOVEFILTERS ( Dim_Products )
+			    )
+			VAR CurrentRev =
+			    MAXX ( FILTER ( Population, Dim_Products[ProductName] = CurrentName ), [@Rev] )
+			VAR Sold = FILTER ( Population, [@Rev] &gt; 0 )
+			VAR CumulativeSet =
+			    FILTER (
+			        Sold,
+			        [@Rev] &gt; CurrentRev
+			            || ( [@Rev] = CurrentRev &amp;&amp; Dim_Products[ProductName] &lt;= CurrentName )
+			    )
+			RETURN
+			    IF (
+			        CurrentRev &gt; 0,
+			        DIVIDE ( SUMX ( CumulativeSet, [@Rev] ), SUMX ( Sold, [@Rev] ) )
+			    )</pre
+			        >
+			      </div>
+			    </div>
+			
+			    <div class='page'>
+			      <h2 id='section5-5'>5.5 Concentration and dynamic Pareto measures</h2>
+			      <p>
+			        The measures above describe top-product shares and descending cumulative revenue. The measures below add sold-product Gini, ascending Lorenz curves and the metric/threshold selectors used by the Explorer. They sit in the <code>Concentration</code> and
+			        <code>Pareto\Dynamic</code> display folders. <code>Gini Coefficient (Road and Mountain)</code>
+			        repeats the Gini score for the two subcategories sold throughout. It leaves out Touring Bikes, Accessories and Clothing, but those subcategories' own models also change, so it is not like-for-like.
+			      </p>
+			
+			      <div class='box info-box'>
+			        <span class='box-title'>Gini Coefficient</span>
+			        The average revenue gap between every possible pair of sold products,
+			        rescaled to run from 0 to 1. 0 would mean every product sells exactly
+			        the same amount; values close to 1 mean a few products carry almost
+			        everything. Shown next to the Lorenz curve on the
+			        'Revenue Concentration' page.
+			      </div>
+			
+			      <div class='box info-box'>
+			        <span class='box-title'>Lorenz Revenue Share and Lorenz Equality Line</span>
+			        These two measures draw the Lorenz curve along the <code>'Lorenz Axis'</code> steps.
+			        Sold products are ranked from smallest to largest revenue. At each step,
+			        <code>Lorenz Revenue Share</code> returns the share of revenue those products earn
+			        together. When a step falls between two products, it reads the value off the
+			        straight line joining them, which is the standard way to draw a Lorenz curve for a
+			        finite list of products. <code>Lorenz Equality Line</code> returns the step itself,
+			        which draws the diagonal where every product would sell the same amount. Twice the
+			        area between the diagonal and the curve equals the Gini score: 0.65 with all sold
+			        products. The value is exact at every step. Between steps, the chart joins the
+			        points with straight lines that are never more than 0.2 percentage points off the
+			        exact curve.
+			      </div>
+			
+			      <div class='box info-box'>
+			        <span class='box-title'>Pct of Products for 80% Revenue</span>
+			        The honest counterpart to 'the top 20 products make X%'. Instead of
+			        fixing the product count and reporting whatever share comes out, it
+			        fixes the share (80%) and reports how many of the sold products are really
+			        needed to get there.
+			      </div>
+			
+			      <div class='box info-box'>
+			        <span class='box-title'>Dynamic Pareto family</span>
+			        <code>Metric Value</code> resolves whichever metric the selector is set
+			        to; all four options are additive across products, which the cumulation
+			        depends on. <code>Pareto Threshold Value</code> reads the what-if threshold.
+			        <code>Pareto Cumulative (Dynamic)</code> and
+			        <code>Pareto % (Dynamic)</code> draw the curve along the disconnected
+			        <code>X_Axis[X]</code> ranking axis, and
+			        <code>Products for Threshold</code> together with
+			        <code>Pct of Products for Threshold</code> feed the card's two threshold figures. The
+			        technique is adapted from SQLBI's article
+			        'Dynamic Pareto analysis in Power BI', with products in place of its
+			        customers.
+			      </div>
+			
+			      <div class='code-block'>
+			        <div class='code-label'>DAX - Dynamic Pareto core</div>
+			        <pre>
+			Metric Value =
+			SWITCH (
+			    SELECTEDVALUE ( Metric[Measure], ""Total Revenue"" ),
+			    ""Total Revenue"", [Total Revenue],
+			    ""Gross Profit"", [Gross Profit],
+			    ""Quantity Sold"", [Quantity Sold],
+			    ""Order Lines"", [Order Lines]
+			)
+			
+			Pareto Cumulative (Dynamic) =
+			VAR x_pos = SELECTEDVALUE ( X_Axis[X] )
+			VAR points =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ProductName] ),
+			            ""@Value"", [Metric Value] + 0
+			        ),
+			        [@Value] > 0
+			    )
+			VAR n = COUNTROWS ( points )
+			VAR cumulated =
+			    WINDOW (
+			        1, ABS, x_pos, ABS,
+			        points,
+			        ORDERBY ( [@Value], DESC, Dim_Products[ProductName], ASC )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( x_pos ) &amp;&amp; x_pos &lt;= n,
+			        SUMX ( cumulated, [@Value] )
+			    )
+			
+			Pareto % (Dynamic) =
+			DIVIDE ( [Pareto Cumulative (Dynamic)], [Metric Value] )</pre
+			        >
+			      </div>
+			
+			      <p>
+			        Two details are deliberate and should not be 'simplified' away.
+			        <code>X_Axis</code> is disconnected, so
+			        <code>VALUES ( Dim_Products[ProductName] )</code> sees only the genuine
+			        slicer and filter context — that is precisely what makes the analysis
+			        dynamic. And the <code>x_pos &lt;= n</code> guard stops each line at the
+			        number of products that actually sold, rather than running on as a
+			        misleading flat 100% tail: <code>X_Axis</code> spans the full 293-product
+			        catalog, while only 130 products have ever sold. Should a filter leave
+			        one group with fewer sold products than another, each line ends at its
+			        own count.
+			      </p>
+			    </div>
+			
+			    <div class='page'>
+			      <h1 id='section6'>6. Conclusions and recommendations</h1>
+			
+			      <h2>Summary</h2>
+			      <p>
+			        This historical report combines sales and returns with shared dimensions, explicit measures and product concentration analysis. Validate its calculations in the intended filter context and reconcile the static narrative whenever a new data version is used.
+			      </p>
+			
+			      <h2>Recommendations for the maintenance team</h2>
+			
+			      <div class='box warning-box'>
+			        <span class='box-title'>Retain the historical calendar</span>
+			        Keep the imported calendar for this exercise: 912 contiguous dates from January 1, 2015 through June 30, 2017. Any future extension needs explicit business-date bounds, complete-year and data-coverage decisions, and preserved marking, relationships, sort columns and hierarchies. CALENDARAUTO would also consider customer birth dates and expands this sample back to 1910. Extending dates alone would not load additional sales files.
+			      </div>
+			
+			      <div class='box warning-box'>
+			        <span class='box-title'>Measure before moving calculations</span>
+			        CustomerAge and its bands are stored at refresh in this Import model; they are not recalculated for each slicer click. Benchmark refresh duration, model size and representative visual queries before moving the calculation to Power Query or SQL. Prefer upstream calculation when it improves the measured result or enables data minimization.
+			      </div>
+			
+			      <div class='box info-box'>
+			        <span class='box-title'>Maintain the Pareto measures</span>
+			        <p>
+			          The fixed-Top-20 and concentration measures use <code>ALLSELECTED</code>,
+			          so a filter on the product itself shrinks their population.
+			          <code>Cumulative Revenue %</code> and its model version clear every product-level
+			          filter with <code>REMOVEFILTERS</code> so that drillthrough keeps the item's full
+			          ABC ranking.
+			          Be cautious when adding new slicers, as these context modifiers interact
+			          dynamically with user filters.
+			        </p>
+			      </div>
+			    </div>
+			  </body>
+			</html>
+			"
+			```
+		lineageTag: 72f50f48-d8cb-41f6-9374-fe2682d3b8b1
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HTML Results' =
+			
+			VAR image = "https://learn.microsoft.com/en-us/dax/media/dax-sample-model/adventure-works-logo-150x150.png"
+			
+			RETURN
+			"<!DOCTYPE html>
+			<html lang='en'>
+			  <head>
+			    <meta charset='UTF-8' />
+			    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+			    <title>Global Sales Performance 2015–2017: Executive Summary</title>
+			    <style>
+			      /* --- VARIABLES & RESET --- */
+			      :root {
+			        /* AdventureWorks Brand Colors */
+			        --aw-green: #448e4d;
+			        --aw-dark-green: #2f6a35;
+			        --aw-orange: #f49d23;
+			        --aw-black: #1a1a1a;
+			        --aw-gray: #f4f4f4;
+			        --aw-light-blue: #e3f2fd;
+			        --aw-red-bg: #ffebee;
+			        --aw-red-text: #b71c1c;
+			      }
+			
+			      * {
+			        margin: 0;
+			        padding: 0;
+			        box-sizing: border-box;
+			      }
+			
+			      body {
+			        font-family: 'Segoe UI', 'Helvetica Neue', Tahoma, sans-serif;
+			        line-height: 1.6;
+			        color: var(--aw-black);
+			        background: #e0e0e0;
+			        -webkit-font-smoothing: antialiased;
+			      }
+			
+			      .page {
+			        background: white;
+			        width: 100%;
+			        max-width: 210mm;
+			        min-height: 297mm;
+			        margin: 30px auto;
+			        padding: 50px;
+			        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+			        position: relative;
+			        overflow: hidden;
+			      }
+			
+			      h1 {
+			        font-size: 26px;
+			        color: var(--aw-dark-green);
+			        margin: 30px 0 20px 0;
+			        border-bottom: 2px solid #eee;
+			        padding-bottom: 10px;
+			        display: flex;
+			        align-items: center;
+			      }
+			
+			      h1::before {
+			        content: '';
+			        display: inline-block;
+			        width: 8px;
+			        height: 26px;
+			        background-color: var(--aw-orange);
+			        margin-right: 12px;
+			        border-radius: 2px;
+			      }
+			
+			      h2 {
+			        font-size: 20px;
+			        color: var(--aw-green);
+			        margin: 25px 0 15px 0;
+			        font-weight: 600;
+			      }
+			
+			      h3 {
+			        font-size: 16px;
+			        color: #555;
+			        margin: 15px 0 5px 0;
+			        font-weight: 700;
+			      }
+			
+			      p {
+			        margin-bottom: 14px;
+			        text-align: justify;
+			        color: #444;
+			        font-size: 15px;
+			      }
+			
+			      ul {
+			        margin-left: 20px;
+			        margin-bottom: 20px;
+			        color: #444;
+			      }
+			
+			      li {
+			        margin-bottom: 8px;
+			      }
+			
+			      /* --- COVER PAGE ELEMENTS --- */
+			      .cover-page {
+			        display: flex;
+			        flex-direction: column;
+			        justify-content: center;
+			        align-items: center;
+			        text-align: center;
+			        border-top: 20px solid var(--aw-green);
+			        border-bottom: 20px solid var(--aw-dark-green);
+			      }
+			
+			      .logo-container {
+			        width: 100%;
+			        margin-bottom: 40px;
+			      }
+			
+			      .logo-container img {
+			        width: clamp(150px, 22vw, 200px);
+			        max-width: 100%;
+			        height: auto;
+			        display: block;
+			        margin-inline: auto;
+			      }
+			
+			      .logo-placeholder {
+			        font-size: 32px;
+			        font-weight: 900;
+			        color: var(--aw-dark-green);
+			        border: 4px solid var(--aw-dark-green);
+			        padding: 10px 30px;
+			        margin-bottom: 40px;
+			        letter-spacing: -1px;
+			      }
+			
+			      .cover-title {
+			        font-size: 42px;
+			        font-weight: 800;
+			        color: var(--aw-dark-green);
+			        margin-bottom: 10px;
+			        line-height: 1.1;
+			      }
+			
+			      .cover-subtitle {
+			        font-size: 22px;
+			        color: #666;
+			        font-weight: 300;
+			        margin-bottom: 50px;
+			        border-bottom: 3px solid var(--aw-orange);
+			        padding-bottom: 15px;
+			        display: inline-block;
+			      }
+			
+			      .kpi-grid {
+			        display: grid;
+			        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+			        gap: 20px;
+			        margin: 30px 0;
+			      }
+			
+			      .kpi-card {
+			        background: #f9f9f9;
+			        border-left: 5px solid var(--aw-green);
+			        padding: 20px;
+			        border-radius: 4px;
+			        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+			      }
+			
+			      .kpi-label {
+			        font-size: 12px;
+			        text-transform: uppercase;
+			        font-weight: 700;
+			        color: #777;
+			        letter-spacing: 1px;
+			        margin-bottom: 5px;
+			      }
+			
+			      .kpi-value {
+			        font-size: 28px;
+			        font-weight: 800;
+			        color: var(--aw-dark-green);
+			      }
+			
+			      .kpi-sub {
+			        font-size: 13px;
+			        color: var(--aw-green);
+			        font-weight: 600;
+			      }
+			
+			      .box {
+			        padding: 15px 20px;
+			        margin: 20px 0;
+			        border-radius: 4px;
+			        border-left-width: 5px;
+			        border-left-style: solid;
+			        font-size: 0.95rem;
+			      }
+			
+			      .info-box {
+			        background: #e8f5e9;
+			        border-left-color: var(--aw-green);
+			        color: #1b5e20;
+			      }
+			
+			      .warning-box {
+			        background: var(--aw-red-bg);
+			        border-left-color: #d32f2f;
+			        color: var(--aw-red-text);
+			      }
+			
+			      .recommendation-box {
+			        background: #fff8e1;
+			        border-left-color: var(--aw-orange);
+			        color: #5d4037;
+			      }
+			
+			      .box-title {
+			        font-weight: 800;
+			        margin-bottom: 5px;
+			        display: block;
+			        font-size: 0.9rem;
+			      }
+			
+			      .bar-chart {
+			        margin: 18px 0;
+			      }
+			
+			      .bar-chart-title {
+			        font-size: 14px;
+			        font-weight: 700;
+			        margin-bottom: 8px;
+			      }
+			
+			      .bar-row {
+			        display: grid;
+			        grid-template-columns: minmax(110px, 210px) 1fr 72px;
+			        gap: 10px;
+			        align-items: center;
+			        margin-bottom: 6px;
+			        font-size: 14px;
+			      }
+			
+			      .bar-track {
+			        background: #eeeeee;
+			        height: 16px;
+			      }
+			
+			      .bar-fill {
+			        background: var(--aw-green);
+			        height: 100%;
+			        print-color-adjust: exact;
+			        -webkit-print-color-adjust: exact;
+			      }
+			
+			      /* --- TABLES --- */
+			      table {
+			        width: 100%;
+			        border-collapse: collapse;
+			        margin: 20px 0;
+			        font-size: 0.9rem;
+			      }
+			
+			      th {
+			        background: var(--aw-dark-green);
+			        color: white;
+			        padding: 10px;
+			        text-align: left;
+			      }
+			
+			      td {
+			        padding: 10px;
+			        border-bottom: 1px solid #e0e0e0;
+			        vertical-align: top;
+			      }
+			
+			      tr:nth-child(even) {
+			        background-color: #fcfcfc;
+			      }
+			
+			      /* --- RESPONSIVE: NARROW / PHONE LAYOUT ---
+			         The A4 'sheet' metaphor needs room to work. Below 700px the sheets go
+			         full-bleed, spacing and type scale down, and every fixed width is
+			         released so nothing is clipped or side-scrolled. */
+			      @media screen and (max-width: 700px) {
+			        body {
+			          background: #ffffff;
+			        }
+			
+			        .page {
+			          width: 100%;
+			          max-width: 100%;
+			          min-height: 0;
+			          margin: 0 0 10px 0;
+			          padding: 22px 16px;
+			          box-shadow: none;
+			          border-bottom: 1px solid #e3e3e3;
+			        }
+			
+			        .cover-page {
+			          border-top-width: 10px;
+			          border-bottom-width: 10px;
+			          padding-top: 40px;
+			          padding-bottom: 40px;
+			        }
+			
+			        .logo-container {
+			          margin-bottom: 40px;
+			        }
+			
+			        .cover-title {
+			          font-size: 26px;
+			          margin-bottom: 12px;
+			        }
+			
+			        .cover-subtitle {
+			          font-size: 16px;
+			          margin-bottom: 26px;
+			          padding-bottom: 8px;
+			        }
+			
+			        h1 {
+			          font-size: 21px;
+			          margin: 26px 0 14px 0;
+			        }
+			
+			        h1::before {
+			          height: 21px;
+			          margin-right: 9px;
+			        }
+			
+			        h2 {
+			          font-size: 17px;
+			          margin: 20px 0 10px 0;
+			        }
+			
+			        p,
+			        li {
+			          text-align: left; /* justified text rivers badly at this width */
+			          font-size: 14px;
+			        }
+			
+			        /* at this width the label leaves the bar no room, so it takes its own line */
+			        .bar-row {
+			          grid-template-columns: 1fr 72px;
+			        }
+			
+			        .bar-row > span:first-child {
+			          grid-column: 1 / -1;
+			        }
+			
+			        /* the colgroup proportions still read well at this width, so keep the
+			           fixed layout and let long identifiers break inside their own cell */
+			        table {
+			          font-size: 0.78rem;
+			          box-shadow: none;
+			          margin: 18px 0;
+			        }
+			
+			        th,
+			        td {
+			          padding: 8px 9px;
+			          /* 'anywhere' (unlike 'break-word') also shrinks min-content width,
+			             which is what stops long identifiers widening the whole table */
+			          overflow-wrap: anywhere;
+			        }
+			
+			        code {
+			          overflow-wrap: anywhere;
+			        }
+			
+			        .box {
+			          padding: 12px 14px;
+			          margin: 16px 0;
+			        }
+			      }
+			
+			      @media screen and (max-width: 700px) {
+			        .kpi-grid {
+			          gap: 12px;
+			          margin: 22px 0;
+			        }
+			
+			        .kpi-card {
+			          padding: 14px;
+			        }
+			
+			        .kpi-value {
+			          font-size: 24px;
+			        }
+			
+			        h3 {
+			          font-size: 15px;
+			        }
+			      }
+			
+			      @media print {
+			        body {
+			          background: white;
+			        }
+			        .page {
+			          margin: 0;
+			          box-shadow: none;
+			          width: 100%;
+			          padding: 20px 40px;
+			          page-break-after: always;
+			        }
+			        .page:last-child {
+			          page-break-after: auto;
+			        }
+			      }
+			    </style>
+			  </head>
+			  <body>
+			    <div class='page cover-page'>
+			      <div class='logo-container'>
+			        <img src='" & image & "' alt='AdventureWorks Logo' />
+			      </div>
+			
+			      <div class='cover-title'>Executive Summary</div>
+			      <div class='cover-subtitle'>
+			        Decisions on supply, returns and marketing
+			      </div>
+			
+			      <div
+			        style='
+			          text-align: left;
+			          width: 100%;
+			          background: #f4f4f4;
+			          padding: 30px;
+			          border-radius: 8px;
+			          border-left: 5px solid var(--aw-orange);
+			        '
+			      >
+			        <p style='margin: 5px 0'>
+			          <strong>Prepared by:</strong> Giorgia Faedda
+			        </p>
+			        <p style='margin: 5px 0'><strong>Revised:</strong> November 18, 2026</p>
+			        <p style='margin: 5px 0'>
+			          <strong>Scope:</strong> January 2015 – June 2017 sales and returns
+			        </p>
+			      </div>
+			    </div>
+			
+			    <div class='page'>
+			  <h1>Check supply of top bikes, review their returns, test marketing</h1>
+			<p style='font-size: 1.12em'>
+			  AdventureWorks recorded $24.91M in sales across 130 products with sales. It takes 36 of
+			  them to reach 80% of revenue, earning $20.13M; 8 of those stopped selling by June 2016,
+			  leaving 28 current products behind $16.17M. Mountain-200 alone contributed $7.17M, or 28.8%. That concentration gives the
+			  executive team a clear starting point: review the availability of the leading
+			  bikes, investigate bike returns, which hold 96% of returned value (bikes earn 95%
+			  of revenue), and test marketing proposals before committing more money.
+			</p>
+			<p class='small-text'>
+			  Global historical snapshot · January 2015–June 2017 · Fictional AdventureWorks sample.
+			  Revenue and gross profit use catalog prices and costs.
+			  Definitions and supporting evidence are at the end of this page.
+			</p>
+			<div class='kpi-grid'>
+			  <div class='kpi-card'><div class='kpi-label'>Catalog-priced revenue</div><div class='kpi-value'>$24.91 M</div><div class='kpi-sub'>Across the 30-month sample</div></div>
+			  <div class='kpi-card'><div class='kpi-label'>Catalog-based gross profit</div><div class='kpi-value'>$10.46 M</div><div class='kpi-sub'>42% margin before refunds and operating costs</div></div>
+			  <div class='kpi-card'><div class='kpi-label'>Returned units / sold units</div><div class='kpi-value'>2.17%</div><div class='kpi-sub'>1,828 returned / 84,174 sold; about $765K at catalog price</div></div>
+			</div>
+			
+			<h2 id='financials'>Growth came mostly from models first recorded in July 2016</h2>
+			<p>
+			  First-half revenue fell from $3.74M in 2015 to $2.95M in 2016, then rose to $9.19M in 2017.
+			  Of the $6.23M rise from 2016 to 2017, $4.97M came from 34 models first recorded in July 2016:
+			  Touring Bikes, four Road and Mountain models, Accessories and Clothing. Models already selling
+			  added a net $1.27M, led by Mountain-200. Road and Mountain units rose from 1,706 to 4,376 while
+			  their average catalog price fell from $1,731 to $1,392, because the four new models averaged
+			  $921, against $1,803 for the three older ones. This data uses one catalog price per product, so that fall reflects a shift to
+			  lower-priced models.
+			</p>
+			<div class='bar-chart'>
+			  <div class='bar-chart-title'>Models first recorded in July 2016 added $4.97M of the $6.23M rise (rounded)</div>
+			  <div class='bar-row'><span>Touring Bikes</span><div class='bar-track'><div class='bar-fill' style='width: 100%'></div></div><span>$2.38M</span></div>
+			  <div class='bar-row'><span>Four Road and Mountain models</span><div class='bar-track'><div class='bar-fill' style='width: 78.9%'></div></div><span>$1.88M</span></div>
+			  <div class='bar-row'><span>Models already selling (net)</span><div class='bar-track'><div class='bar-fill' style='width: 53.3%'></div></div><span>$1.27M</span></div>
+			  <div class='bar-row'><span>Accessories and Clothing</span><div class='bar-track'><div class='bar-fill' style='width: 30.2%'></div></div><span>$0.72M</span></div>
+			</div>
+			<p>
+			  Single months are too noisy to read. Monthly revenue has moved by about 13% on average since
+			  July 2016, and the May to June 2017 moves in orders and bike share are within normal
+			  variation. The short, changing sample also leaves seasonality unresolved.
+			</p>
+			
+			<h2 id='products'>36 bikes earn 80% of revenue, and 28 still sell</h2>
+			<p>
+			  Bikes generated 94.9% of revenue. Within the broader catalog, the top 20 products
+			  contributed 59.6%; 36 were needed to reach 80%. Mountain-200 is one model with six
+			  color and size variants, together accounting for more than a quarter of sales.
+			  Revenue concentration also appears across markets: each country's 20 leading
+			  products contributed 59–63% of its revenue.
+			</p>
+			<p>
+			  <strong>Recommended next step:</strong> Operations should review stock coverage,
+			  replenishment lead times and substitution options for Mountain-200 and the other
+			  leading products before the next inventory decision, leaving out the Road-150 Red sizes
+			  and Road-250 Red 44, 48 and 52, which have no sales after June 2016 ($3.96M). The sales ranking identifies
+			  where to look first. It cannot determine how much extra stock to buy or the losses
+			  a shortage would cause; inventory balances and unmet demand are absent.
+			</p>
+			</div>
+			
+			<div class='page'>
+			<h2 id='operations'>Bikes hold 96% of returned value and 95% of revenue</h2>
+			<p>
+			  At catalog price, returned units are worth about $765K, or 3.1% of revenue. Bikes account
+			  for $734K of that, largely because they earn most of the revenue. They also have the
+			  highest category ratio: 429 returned units against 13,929 sold (3.08%), compared with 1.99%
+			  for all other products combined, although subcategory ratios within those products range
+			  from 1.11% (Caps) to 4.24% (Shorts). In H1 2017, Mountain-200 ($82K) and Touring-1000 ($64K)
+			  held 53% of the $277K returned, matching their 53% of revenue. The data shows no evidence
+			  that one bike model or product returns more often than another, but many sold too few
+			  units to reveal anything short of a very large difference.
+			</p>
+			<div class='bar-chart'>
+			  <div class='bar-chart-title'>Bikes hold $734K of the $765K returned, at catalog price</div>
+			  <div class='bar-row'><span>Bikes</span><div class='bar-track'><div class='bar-fill' style='width: 100%'></div></div><span>$733,553</span></div>
+			  <div class='bar-row'><span>Accessories</span><div class='bar-track'><div class='bar-fill' style='width: 2.9%'></div></div><span>$21,256</span></div>
+			  <div class='bar-row'><span>Clothing</span><div class='bar-track'><div class='bar-fill' style='width: 1.4%'></div></div><span>$10,468</span></div>
+			</div>
+			<p>
+			  <strong>Recommended next step:</strong> The returns team should sample recent bike returns,
+			  starting with Mountain-200 and Touring-1000. Collect reason codes, customer feedback, refund
+			  values and handling costs before choosing a product, sizing or description change. Shorts
+			  have the highest subcategory ratio (40 / 944, 4.24%) and Sport-100 helmets the highest
+			  returned-unit count of any model (188 / 6,034, 3.12%), but together they hold $9.2K, about
+			  1.2% of returned value, so treat them as a smaller, separate review. The data identifies
+			  investigation priorities; it contains no diagnosis of a defect or estimate of recoverable
+			  profit.
+			</p>
+			<p class='small-text'>
+			  Returned value is returned units × catalog price, the same basis as revenue. It is an
+			  estimate: actual refunds, resale of returned goods and handling costs are not recorded.
+			  Ratios compare returned and sold units recorded in the period; returns are not linked to
+			  their original orders. The overall 2.17% is internal context, not a quality target or a
+			  verified industry benchmark. The full comparison table is in the evidence section below.
+			</p>
+			
+			<h2 id='customers'>No data shows which audience would respond to marketing</h2>
+			<p>
+			  Among purchases made at ages 40–59, Professionals contributed the most revenue: $6.25M from
+			  3,612 buyers, against $2.41M from 1,198 Management buyers. Management buyers spent more on
+			  average, $2,010 against $1,731 (a gap of $141 to $424 at 95% confidence), and their median was
+			  $911 against $634. Both groups placed about 1.6 orders per buyer, and 57% of each bought a bike.
+			  Across all buyers, once income, age, country and first-purchase date are held equal, the two
+			  occupations spend about the same, so occupation itself does not explain the gap. Neither
+			  comparison measures the cost of reaching new buyers or their likelihood of responding to an offer.
+			</p>
+			<p>
+			  <strong>Recommended next step:</strong> Marketing should compare these audiences
+			  in a small campaign with a control group and judge the result on additional margin
+			  after campaign costs. Accessory-to-bike offers need the same test. Tires and Tubes
+			  led unit sales and earned positive catalog-based gross profit, but none of the 8,623 buyers
+			  whose first order had no bike bought a bike later, up to June 2017, so the data shows no path
+			  from accessories to bikes.
+			</p>
+			
+			<div class='box recommendation-box'>
+			  <span class='box-title'>Three decisions to prepare</span>
+			  <ul>
+			    <li><strong>Inventory ($16.17M, 28 current products):</strong> Change stock commitments when the availability
+			      review identifies a service gap and the proposed remedy has a defensible cost.</li>
+			    <li><strong>Returns ($765K, $734K of it bikes):</strong> Choose an intervention when return reasons identify
+			      an addressable issue; measure its effect on a comparable product group and period.
+			      The $765K of returned value is the exposure, not the available saving.</li>
+			    <li><strong>Marketing ($8.66M, two audiences aged 40–59):</strong> Set the campaign budget and success rule before
+			      testing. Expand only if the comparison supports additional margin after costs.</li>
+			  </ul>
+			  These are proposed next steps for the historical case. The amounts are past revenue
+			  or returned value, showing the scale each decision relates to; the sample cannot estimate the
+			  financial benefit. Fresh operational data would be needed for a present-day decision.
+			</div>
+			</div>
+			
+			<div class='page'>
+			<h1 id='evidence'>Evidence behind the recommendations</h1>
+			<p>
+			  Scope: all six markets, January 2015–June 2017. The source is the AdventureWorks CSV
+			  sample. Figures were checked against source aggregates and the saved September 8,
+			  2026 DAX results; the returns and growth figures were added and checked November 5,
+			  2026, and the narrative was last revised November 18, 2026.
+			</p>
+			
+			<h3>The growth comparison depends on the period and product coverage</h3>
+			<table>
+			  <tr><th>Comparison</th><th>Observed result</th><th>What it establishes</th></tr>
+			  <tr><td>H1 versus H2 2015</td><td>Revenue: $3.744M → $2.661M.<br>Orders and buyers: 1,169 → 1,461.<br>AOV: $3,202 → $1,822.</td><td>More observed buyers and orders alongside a lower-priced model mix. Retention and the reasons for assortment changes are not established.</td></tr>
+			  <tr><td>H1 2016 versus H1 2017</td><td>Revenue: $2.95M → $9.19M.<br>Models first recorded in July 2016: $4.97M of the $6.23M rise.<br>Road and Mountain units: 1,706 → 4,376; average price $1,731 → $1,392.</td><td>Most of the rise sits in models first recorded in July 2016, though they may have taken some sales from older models (Road-250 fell $484K, Road-650 $233K). Four lower-priced models pulled down the Road and Mountain average. The causes of the volume rise are not established.</td></tr>
+			  <tr><td>May versus June 2017</td><td>Revenue: +3.31%. Orders: 2,165 → 2,146.<br>AOV: $817 → $851 (+4.23%).<br>Bike share of orders: 51.5% → 53.9%.</td><td>No reliable change. The order and bike-share moves are within normal month-to-month variation.</td></tr>
+			  <tr><td>Recorded sales coverage</td><td>Road/Mountain Bikes: from January 2015.<br>Accessories, Clothing, Touring Bikes and four more Road/Mountain models: from July 2016.</td><td>Full-window category totals have different exposure periods. First recorded sales do not prove launch dates. December 2016's $1.64M peak does not settle the seasonality question.</td></tr>
+			</table>
+			<p>
+			  In H1 2017, Accessories and Clothing appeared in 11,153 distinct orders, including
+			  5,003 that also contained bikes, and generated $716,595. Their summed category-order
+			  counts total 13,625 because orders can include both categories. Two thirds of buyers (66%)
+			  placed one order, 27% placed two and 7% three or more. No buyer ordered a second time before
+			  July 2016, when accessories and clothing first appear. Whether these were extra sales, rather
+			  than sales that would have happened anyway, needs a controlled test.
+			</p>
+			
+			<h3 id='return-evidence'>Returned units and returned value point to different products</h3>
+			<table>
+			  <tr><th>Scope</th><th>Returned / sold units</th><th>Period ratio</th><th>Returned value at catalog price</th></tr>
+			  <tr><td>All products</td><td>1,828 / 84,174</td><td>2.17%</td><td>$765,278</td></tr>
+			  <tr><td colspan='4'><em>Categories, by returned value</em></td></tr>
+			  <tr><td>Bikes category</td><td>429 / 13,929</td><td>3.08%</td><td>$733,553</td></tr>
+			  <tr><td>Accessories category</td><td>1,130 / 57,809</td><td>1.95%</td><td>$21,256</td></tr>
+			  <tr><td>Clothing category</td><td>269 / 12,436</td><td>2.16%</td><td>$10,468</td></tr>
+			  <tr><td colspan='4'><em>Models, by returned value</em></td></tr>
+			  <tr><td>Mountain-200 model</td><td>98 / 3,481</td><td>2.82%</td><td>$201,794</td></tr>
+			  <tr><td>Road-250 model</td><td>56 / 1,874</td><td>2.99%</td><td>$125,309</td></tr>
+			  <tr><td>Road-150 model (sold only in H1 2015)</td><td>29 / 812</td><td>3.57%</td><td>$103,770</td></tr>
+			  <tr><td>Touring-1000 model (sold from July 2016)</td><td>39 / 1,233</td><td>3.16%</td><td>$92,979</td></tr>
+			  <tr><td>Sport-100 model (all Helmets)</td><td>188 / 6,034</td><td>3.12%</td><td>$6,419</td></tr>
+			  <tr><td colspan='4'><em>Subcategories, by return ratio</em></td></tr>
+			  <tr><td>Shorts subcategory</td><td>40 / 944</td><td>4.24%</td><td>$2,800</td></tr>
+			  <tr><td>Vests subcategory</td><td>19 / 521</td><td>3.65%</td><td>$1,207</td></tr>
+			  <tr><td>Hydration Packs subcategory</td><td>25 / 695</td><td>3.60%</td><td>$1,375</td></tr>
+			  <tr><td>Bike Stands subcategory</td><td>8 / 234</td><td>3.42%</td><td>$1,272</td></tr>
+			</table>
+			<p>
+			  Bikes were 93% of returned value and 92% of revenue in H1 2017, when all categories were on
+			  sale, so the result does not depend on their longer sales window. The four largest models
+			  hold 68% of full-period returned value, close to their 69% of revenue, and the leaders change
+			  as sales move between models. Road-150's $104K all dates from H1 2015, while H1 2017 is led by Mountain-200,
+			  Touring-1000, Road-350-W ($32K) and Road-250 ($22K). Returned units carry about $319K of
+			  catalog margin.
+			</p>
+			<p>
+			  The 3.08% versus 1.99% gap compares two pooled groups. Five non-bike subcategories have higher
+			  ratios than bikes, including Helmets (all of them Sport-100), so the gap does not by itself point
+			  to a bike-specific cause. The return ratios of the 13 bike models, and of the 88 bike products,
+			  differ about as much as they would if every bike had the same underlying return rate and only
+			  chance varied (a simulation gives p = 0.94 and 0.95; values near 1 mean the differences look like
+			  chance). That does not prove the bikes are alike: 43 of the 88 sold fewer than 100 units, too few
+			  to show anything but a very large difference. So do not rank individual bikes by return ratio.
+			  Sport-100's color differences also look like chance (p = 0.41). Category comparisons also differ
+			  in product mix and in how long each category was on sale.
+			</p>
+			
+			<h3>Unit volume and revenue identify different products</h3>
+			<p>
+			  Tires and Tubes sold 29,772 units, followed by Bottles and Cages at 15,106 and Road
+			  Bikes at 7,099. Tire/tube revenue was $380,827, or 3.37% of Road Bikes' $11.29M.
+			  Its catalog-based gross profit was about $238K at a 62.6% margin.
+			  Mountain-200's six SKUs contributed $7.17M: Black $3.64M and Silver $3.53M.
+			  Three individual SKUs exceeded $1.2M. The catalog lists 293 products, but only 130 sold; shares
+			  such as 'top 20 products' and '36 products for 80% of revenue', shown on the Product Detail and
+			  Revenue Concentration pages, count only those 130.
+			</p>
+			
+			<h3 id='geography'>Revenue per buyer changes the customer comparison</h3>
+			<p>
+			  Australia generated $7.42M from 3,480 buyers ($2,131 each); the United States
+			  generated $7.94M from 7,235 buyers ($1,097 each). Australia's observed average was
+			  94% higher, and much of that reflects when buyers first bought: 43% of Australian buyers did
+			  so before July 2016, when only bikes were recorded, against 17% in the United States. Those
+			  earlier buyers spent more ($4,187 and $3,717 each, against $603 and $542 for later buyers),
+			  partly because they have had longer to buy. Comparing buyers with the same first-purchase
+			  period cuts the gap to about 12–37%, depending on how periods are grouped, and US buyers spent
+			  more among those first buying from Q4 2016. Also matching buyers on whether they bought a bike
+			  (61% of Australian buyers did, against 46% in the US) leaves Australia about 11–20% ahead.
+			</p>
+			<p>
+			  Across the full sample, Professionals generated $8.47M and averaged $1,622 per buyer,
+			  versus $5.37M/$1,260 for Skilled Manual and $2.46M/$1,083 for Manual occupations.
+			  Within transactions at ages 40–59, the Professional comparison uses 3,612 buyers
+			  and Management 1,198. Ages are at the time of each purchase, the usual way to count sales;
+			  551 buyers (3%) bought in two age bands. Giving each buyer one age, at first purchase, moves
+			  no band's revenue share by more than about 1 point.
+			</p>
+			<p>
+			  The $40K–$70K income brackets contributed $11.58M (46.48%). Bachelor's degree holders
+			  generated $8.42M from 5,101 buyers ($1,651 each). Looking at these traits together, when a
+			  buyer first bought accounts for far more of the differences in spending (about 47%) than
+			  education (2%) or any other trait. Holding the other traits equal, education still has a small
+			  effect: high-school graduates spent about 28% less than bachelor's holders.
+			  The 4,815 buyers of at least one top-20 product averaged $3,881 across all their
+			  purchases, versus $1,431 across all buyers, including that subgroup. Buying a top-20 product is
+			  itself large spending, so this is not a loyalty measure. Following buyers from their first order
+			  is fairer: of those who first bought in July–December 2016, 26% whose first order included a
+			  top-20 product ordered again within six months, against 16% of the rest. Lifetime value cannot
+			  be estimated from 30 months of history. The $1,431 average is pulled up by large
+			  purchases: the median buyer spent $540, and the middle half spent $70 to $2,257.
+			</p>
+			
+			<h3>Definitions</h3>
+			<ul>
+			  <li><strong>Revenue:</strong> units sold × catalog price.</li>
+			  <li><strong>Gross profit:</strong> revenue minus catalog product cost. It leaves out refunds, discounts, return handling and operating costs.</li>
+			  <li><strong>Returned value:</strong> returned units × catalog price.</li>
+			  <li><strong>Return ratio:</strong> returned units ÷ units sold in the same period. Returns cannot be linked to their orders or customers.</li>
+			  <li><strong>Average order value (AOV):</strong> revenue ÷ number of orders.</li>
+			  <li><strong>Revenue per buyer:</strong> revenue ÷ number of customers who bought.</li>
+			  <li><strong>H1 and H2:</strong> the first (January–June) and second (July–December) half of a year.</li>
+			  <li>Order counts do not add up across categories, because one order can contain several categories.</li>
+			</ul>
+			<p>
+			  This summary is fixed text: its figures do not change with report filters, regional access or data
+			  refresh. The Technical Documentation page explains refresh, measures and access. Before using a
+			  different version of the data, recheck the figures and rewrite the text.
+			</p>
+			</div>
+			  </body>
+			</html>
+			"
+		lineageTag: 92b6e11a-37b4-44cc-848c-0b551b51b84f
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Animated Title' = ```
+			"<div class='intro-container'>
+			    <div class='content-wrapper'>
+			        <div class='logo'>
+			            <span style='color:#333;'>ADVENTURE</span> <span style='color:#5CB85C;'>WORKS</span>
+			        </div>
+			        
+			        <div class='main-title'>
+			            What sells most<br>
+			            is not what earns most
+			        </div>
+			        
+			        <div class='sub-title'>
+			            Sales and catalog-based gross profit · January 2015–June 2017
+			        </div>
+			
+			        <a href='#' class='enter-btn'>ENTER REPORT</a>
+			        
+			        <div class='loading-bar'></div>
+			    </div>
+			</div>
+			
+			<style>
+			    :root {
+			        --display-time: 4s; /* Gave it 4s so users have time to see the button */
+			        --bg-color: #ffffff; 
+			    }
+			
+			    /* Container */
+			    .intro-container {
+			        position: fixed;
+			        top: 0; left: 0; width: 100%; height: 100%;
+			        background-color: var(--bg-color);
+			        display: flex; justify-content: center; align-items: center;
+			        z-index: 9999;
+			    }
+			
+			    .content-wrapper {
+			        text-align: center;
+			        width: 100%;
+			        max-width: 800px;
+			        padding: 0 clamp(16px, 4%, 40px);
+			        font-family: 'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif;
+			    }
+			
+			    /* Typography */
+			    .logo {
+			        font-size: clamp(16px, 3.4vw, 24px); font-weight: bold; letter-spacing: 2px;
+			        opacity: 0; animation: fadeInUp 0.8s ease-out 0s forwards;
+			    }
+			    .main-title {
+			        font-size: clamp(20px, 5.8vw, 42px); font-weight: 700; color: #333; margin: 15px 0;
+			        opacity: 0; animation: fadeInUp 0.8s ease-out 0.3s forwards;
+			    }
+			    .sub-title {
+			        font-size: clamp(15px, 3.4vw, 24px); color: #666; margin-bottom: 20px;
+			        opacity: 0; animation: fadeInUp 0.8s ease-out 0.6s forwards;
+			    }
+			
+			    /* BUTTON STYLING */
+			    .enter-btn {
+			        display: inline-block;
+			        margin-bottom: 15px; /* Space between button and bar */
+			        padding: 10px 30px;
+			        background-color: transparent; /* Clean look */
+			        color: #F0AD4E; /* Orange Text */
+			        border: 2px solid #F0AD4E; /* Orange Border */
+			        text-decoration: none;
+			        font-weight: bold;
+			        border-radius: 5px;
+			        cursor: pointer;
+			        opacity: 0; 
+			        transition: all 0.3s ease;
+			        
+			        /* Appears slightly later */
+			        animation: fadeInUp 0.8s ease-out 1.2s forwards; 
+			    }
+			
+			    /* Button Hover State */
+			    .enter-btn:hover {
+			        background-color: #F0AD4E;
+			        color: white;
+			        transform: translateY(-2px);
+			        box-shadow: 0 5px 15px rgba(240, 173, 78, 0.4);
+			    }
+			
+			    /* LOADING BAR STYLING */
+			    .loading-bar {
+			        height: 4px;
+			        background-color: #ccc; /* Start grey/neutral */
+			        border-radius: 2px;
+			        margin: 0 auto;
+			        
+			        /* Initial State: Small and center */
+			        width: 0px; 
+			        opacity: 0;
+			        
+			        /* The initial load animation */
+			        animation: initialLoad 2s ease-in-out 0.5s forwards;
+			        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+			    }
+			
+			    /* When .enter-btn is hovered, target the .loading-bar sibling */
+			    .enter-btn:hover ~ .loading-bar {
+			        width: 100% !important; /* Expand to full width of wrapper */
+			        background-color: #5CB85C !important; /* Turn Green */
+			        opacity: 1 !important;
+			    }
+			
+			    /* --- RESPONSIVE: NARROW / PHONE LAYOUT ---
+			       The Power BI action button layered over this one is invisible until
+			       hovered, and a phone never hovers, so this button is the only visible
+			       'ENTER REPORT' on a phone. It must stay, and the Power BI hotspot is
+			       positioned on top of it in the phone layout. */
+			    @media screen and (max-width: 700px) {
+			        .main-title br { display: none; }
+			        .main-title { margin: 10px 0; }
+			        .sub-title { margin-bottom: 14px; }
+			        .enter-btn { padding: 9px 24px; font-size: 13px; }
+			    }
+			
+			    /* ANIMATIONS */
+			    @keyframes fadeInUp {
+			        from { opacity: 0; transform: translateY(14px); }
+			        to   { opacity: 1; transform: translateY(0); }
+			    }
+			    
+			    @keyframes initialLoad {
+			        0% { width: 0%; opacity: 1; background-color: #F0AD4E;}
+			        50% { width: 50%; opacity: 1; background-color: #F0AD4E;}
+			        100% { width: 20%; opacity: 1; background-color: #ccc;} /* Ends small and grey */
+			    }
+			</style>"
+			```
+		lineageTag: 1dd2ab47-e53f-483e-b39c-2a9299b45370
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 864a83df-6e3c-410c-adf1-330b9a6e798d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition HTML_Table = calculated
+		mode: import
+		source = ROW ( "Placeholder", "" )
+
+	changedProperty = IsHidden
+

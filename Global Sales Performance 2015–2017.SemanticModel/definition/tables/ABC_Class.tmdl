@@ -1,0 +1,48 @@
+table ABC_Class
+	lineageTag: fde8a5d1-37af-440e-93f4-613143aa86f3
+
+	column Class
+		lineageTag: 3a53207d-3423-4c80-9858-daa4e0451e0a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Class]
+
+		annotation SummarizationSetBy = Automatic
+
+	column From
+		lineageTag: a4a1e0e7-002c-4a50-80a4-0db059c3ee63
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [From]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column To
+		lineageTag: 8e37ef01-5ea5-4486-b553-f71e9538bb82
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [To]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ABC_Class = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Class", STRING,
+				    "From", DOUBLE,
+				    "To", DOUBLE,
+				    {
+				        { "A", 0.00, 0.80 },
+				        { "B", 0.80, 0.95 },
+				        { "C", 0.95, 1.00 }
+				    }
+				)
+
+	annotation PBI_Id = 9b03c090209f4547bfbc04f3a4fa15e8
+

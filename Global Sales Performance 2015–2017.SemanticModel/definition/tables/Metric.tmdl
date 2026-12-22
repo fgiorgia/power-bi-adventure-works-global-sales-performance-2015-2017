@@ -1,0 +1,20 @@
+table Metric
+	lineageTag: 66d7efda-dc62-4fc8-b28b-883f13768191
+
+	column Measure
+		lineageTag: 84bd2923-0d31-4cad-879b-941fe21d29f0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Measure]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metric = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS (
+				    { "Total Revenue", "Gross Profit", "Quantity Sold", "Order Lines" },
+				    "Measure", [Value]
+				)
+

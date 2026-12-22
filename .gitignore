@@ -1,0 +1,7 @@
+# Power BI: per-user settings and saved data copies
+**/.pbi/
+*.pbix
+
+# Local export helpers
+extract-all.py
+pbix_export/

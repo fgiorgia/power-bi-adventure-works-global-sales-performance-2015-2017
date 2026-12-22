@@ -1,0 +1,848 @@
+table 'Measure Table'
+	lineageTag: cb4c7213-c85a-41cb-a774-7209603f2f11
+
+	measure 'Quantity Sold' =
+			
+			SUM(
+			    'Fact_Sales'[OrderQuantity]
+			)
+		formatString: #,0
+		lineageTag: 7c1d1db6-9f47-4392-9983-e22c83b7b24a
+
+	measure 'Total Cost' =
+			
+			SUMX(
+			    Fact_Sales,
+			    Fact_Sales[OrderQuantity] *
+			    RELATED(
+			        Dim_Products[ProductCost]
+			    )
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 17d832c0-630b-4c25-9b58-fd795d6c2cc7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Customers' =
+			
+			DISTINCTCOUNT(
+			    Fact_Sales[CustomerKey]
+			)
+		formatString: #,0
+		lineageTag: e2c58839-9219-4ec8-97f1-d11d5b72edf3
+
+	measure 'Total Orders' =
+			
+			DISTINCTCOUNT(
+			    Fact_Sales[OrderNumber]
+			)
+		formatString: #,0
+		lineageTag: ce361667-7cb2-4094-903f-d62014172442
+
+	measure 'Return Transactions' =
+			
+			COUNT(
+			    Fact_Returns[ReturnQuantity]
+			)
+		formatString: #,0
+		lineageTag: 5bce8e2c-f70e-490e-b774-9e9afb821d11
+
+	measure 'Total Revenue' =
+			
+			SUMX(
+			    Fact_Sales,
+			    Fact_Sales[OrderQuantity]
+			    *
+			    RELATED(
+			        Dim_Products[ProductPrice]
+			    )
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: b9a80e6b-c90f-41c4-b5bf-4d25946e1324
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit' =
+			
+			[Total Revenue]-[Total Cost]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4748a966-b6d8-4863-8864-c00e010cda77
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Previous Month Revenue' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATEADD(
+			        Dim_Calendar[Date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 06120183-3c3e-4b39-b4b3-e01c832499d8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Previous Month Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    DATEADD(
+			        Dim_Calendar[Date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: #,0
+		lineageTag: 4448a64c-a653-4dcf-86f2-ea0f7141a46a
+
+	measure 'Previous Month Returns' =
+			
+			CALCULATE(
+			    [Return Transactions],
+			    DATEADD(
+			        Dim_Calendar[Date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: #,0
+		lineageTag: 8e74a189-f89c-448b-9747-43eeb60d06ae
+
+	measure 'Quantity Returned' =
+			
+			SUM(
+			    Fact_Returns[ReturnQuantity]
+			)
+		formatString: #,0
+		lineageTag: 4a1e46aa-0d06-4ccd-af85-87cefc5b1621
+
+	measure 'Return Rate' =
+			
+			DIVIDE (
+			    [Quantity Returned],
+			    [Quantity Sold]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 088f7767-7397-4c69-86ed-e797b715e89f
+
+	measure 'Top20 Products Sales%' =
+			
+			VAR TotalRevenueAll =
+			    CALCULATE ( [Total Revenue], ALLSELECTED ( Dim_Products[ProductName] ) )
+			VAR Top20Revenue =
+			    CALCULATE (
+			        [Total Revenue],
+			        TOPN ( 20, ALLSELECTED ( Dim_Products[ProductName] ), [Total Revenue], DESC )
+			    )
+			RETURN
+			    DIVIDE ( Top20Revenue, TotalRevenueAll )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Pareto
+		lineageTag: 50e14095-8df3-4d2d-bafd-9cacd667d500
+
+	measure 'TopN Sales Cum' =
+			
+			VAR CurrentProductRevenue = [Total Revenue]
+			VAR Top20Products =
+			    TOPN (
+			        20,
+			        ALLSELECTED ( Dim_Products[ProductName] ),
+			        [Total Revenue], DESC
+			    )
+			VAR CumulativeRevenue =
+			    CALCULATE (
+			        [Total Revenue],
+			        FILTER ( Top20Products, [Total Revenue] >= CurrentProductRevenue )
+			    )
+			RETURN
+			    CumulativeRevenue
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Pareto
+		lineageTag: 69098237-4442-47d5-9bef-3f9f5a1b9abb
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Pareto %' =
+			
+			VAR DenominatorAll =
+			    CALCULATE ( [Total Revenue], ALLSELECTED ( Dim_Products[ProductName] ) )
+			RETURN
+			    DIVIDE ( [TopN Sales Cum], DenominatorAll )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Pareto
+		lineageTag: b0b50673-2720-4538-bf30-b85b8a1e7c16
+
+	measure '80% Line' = ```
+			IF ( [Total Revenue] > 0, 0.80 )
+			
+			```
+		displayFolder: Pareto
+		lineageTag: 17e3f935-44ef-49ad-94c8-135f7dd9d1f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Product Rank' =
+			
+			RANKX (
+			    ALLSELECTED ( Dim_Products[ProductName] ),
+			    [Total Revenue],
+			    ,
+			    DESC,
+			    Skip
+			)
+		formatString: #,0
+		lineageTag: f763914a-9d88-4e5e-ae81-0398b10c56df
+
+	measure 'Cumulative Revenue %' =
+			
+			VAR CurrentName = SELECTEDVALUE ( Dim_Products[ProductName] )
+			VAR Population =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ProductName] ),
+			            "@Rev", CALCULATE ( [Total Revenue] )
+			        ),
+			        REMOVEFILTERS ( Dim_Products ) -- a drillthrough can carry product, model or category filters, which must not shrink the ranking
+			    )
+			VAR CurrentRev =
+			    MAXX ( FILTER ( Population, Dim_Products[ProductName] = CurrentName ), [@Rev] )
+			VAR Sold = FILTER ( Population, [@Rev] > 0 )
+			VAR CumulativeSet =
+			    FILTER (
+			        Sold,
+			        [@Rev] > CurrentRev
+			            || ( [@Rev] = CurrentRev && Dim_Products[ProductName] <= CurrentName )
+			    )
+			RETURN
+			    IF (
+			        CurrentRev > 0,
+			        DIVIDE ( SUMX ( CumulativeSet, [@Rev] ), SUMX ( Sold, [@Rev] ) )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Pareto
+		lineageTag: 596f69e0-43cb-4303-a946-5ba5ccdba937
+
+	measure 'Revenue Per Customer' =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    [Total Customers]
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: ba3ff3d8-0065-4822-813d-ab598d0dff5d
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gini Coefficient' =
+			
+			VAR ProductRevenues =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ProductName] ),
+			            "@Rev", CALCULATE ( [Total Revenue] ) + 0
+			        ),
+			        ALLSELECTED ( Dim_Products )
+			    )
+			VAR Sold = FILTER ( ProductRevenues, [@Rev] > 0 )
+			VAR N = COUNTROWS ( Sold )
+			VAR MeanRev = AVERAGEX ( Sold, [@Rev] )
+			VAR SumAbsDiff =
+			    SUMX (
+			        Sold,
+			        VAR R1 = [@Rev]
+			        RETURN SUMX ( Sold, ABS ( R1 - [@Rev] ) )
+			    )
+			RETURN
+			    DIVIDE ( SumAbsDiff, 2 * N * N * MeanRev )
+		formatString: 0.00
+		displayFolder: Concentration
+		lineageTag: 510e5af4-8672-4d73-8812-41dd8824f96b
+
+	measure 'Lorenz Revenue Share' =
+			
+			VAR ProductShare = SELECTEDVALUE ( 'Lorenz Axis'[Share of Products] )
+			VAR Sold =
+			    FILTER (
+			        ADDCOLUMNS (
+			            ALLSELECTED ( Dim_Products[ProductName] ),
+			            "@Rev", CALCULATE ( [Total Revenue] ) + 0
+			        ),
+			        [@Rev] > 0
+			    )
+			VAR ProductCount = COUNTROWS ( Sold )
+			VAR Position = ProductShare * ProductCount
+			VAR WholeProducts = INT ( Position )
+			VAR Ranked =
+			    ADDCOLUMNS (
+			        Sold,
+			        "@Position", ROWNUMBER ( Sold, ORDERBY ( [@Rev], ASC, Dim_Products[ProductName], ASC ) )
+			    )
+			VAR RevenueBelow = SUMX ( FILTER ( Ranked, [@Position] <= WholeProducts ), [@Rev] )
+			VAR NextRevenue = SUMX ( FILTER ( Ranked, [@Position] = WholeProducts + 1 ), [@Rev] )
+			RETURN
+			    -- a finite Lorenz curve joins the products' points with straight lines, so read it off that line
+			    IF (
+			        NOT ISBLANK ( ProductShare ) && ProductCount > 0,
+			        DIVIDE ( RevenueBelow + ( Position - WholeProducts ) * NextRevenue, SUMX ( Sold, [@Rev] ) )
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Concentration
+		lineageTag: 54f5c544-bf8a-490a-8e5c-6b24fb0a030f
+
+	measure 'Lorenz Equality Line' =
+			
+			IF (
+			    NOT ISBLANK ( [Lorenz Revenue Share] ),
+			    SELECTEDVALUE ( 'Lorenz Axis'[Share of Products] )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Concentration
+		lineageTag: 44945adf-fad2-405d-afb0-a27761512998
+
+	measure 'Pct of Products for 80% Revenue' =
+			
+			VAR Population =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ProductName] ),
+			            "@Rev", CALCULATE ( [Total Revenue] ) + 0
+			        ),
+			        ALLSELECTED ( Dim_Products )
+			    )
+			VAR Sold = FILTER ( Population, [@Rev] > 0 )
+			VAR TotalRev = SUMX ( Sold, [@Rev] )
+			VAR N = COUNTROWS ( Sold )
+			VAR WithCumFromTop =
+			    ADDCOLUMNS (
+			        Sold,
+			        "@CumTop",
+			            VAR R = [@Rev]
+			            VAR K = Dim_Products[ProductName]
+			            RETURN
+			                SUMX (
+			                    FILTER (
+			                        Sold,
+			                        [@Rev] > R
+			                            || ( [@Rev] = R && Dim_Products[ProductName] <= K )
+			                    ),
+			                    [@Rev]
+			                )
+			    )
+			VAR ProductsNeeded =
+			    COUNTROWS ( FILTER ( WithCumFromTop, [@CumTop] < 0.8 * TotalRev ) ) + 1
+			RETURN
+			    DIVIDE ( ProductsNeeded, N )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Concentration
+		lineageTag: 6ef8c7bd-8dc7-4758-b511-fb13a7b6ec54
+
+	measure 'ABC Product Count' =
+			
+			VAR Population =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ProductName] ),
+			            "@Rev", CALCULATE ( [Total Revenue] ) + 0
+			        ),
+			        ALLSELECTED ( Dim_Products )
+			    )
+			VAR Sold = FILTER ( Population, [@Rev] > 0 )
+			VAR TotalRev = SUMX ( Sold, [@Rev] )
+			VAR WithCumPct =
+			    ADDCOLUMNS (
+			        Sold,
+			        "@CumPct",
+			            VAR R = [@Rev]
+			            VAR K = Dim_Products[ProductName]
+			            RETURN
+			                DIVIDE (
+			                    SUMX (
+			                        FILTER (
+			                            Sold,
+			                            [@Rev] > R
+			                                || ( [@Rev] = R && Dim_Products[ProductName] <= K )
+			                        ),
+			                        [@Rev]
+			                    ),
+			                    TotalRev
+			                )
+			    )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            WithCumPct,
+			            [@CumPct] > SELECTEDVALUE ( ABC_Class[From] )
+			                && [@CumPct] <= SELECTEDVALUE ( ABC_Class[To] )
+			        )
+			    )
+		formatString: 0
+		displayFolder: Concentration
+		lineageTag: 7ca05452-fa75-413d-ba5a-688decc20bec
+
+	measure 'ABC Revenue %' =
+			
+			VAR Population =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ProductName] ),
+			            "@Rev", CALCULATE ( [Total Revenue] ) + 0
+			        ),
+			        ALLSELECTED ( Dim_Products )
+			    )
+			VAR Sold = FILTER ( Population, [@Rev] > 0 )
+			VAR TotalRev = SUMX ( Sold, [@Rev] )
+			VAR WithCumPct =
+			    ADDCOLUMNS (
+			        Sold,
+			        "@CumPct",
+			            VAR R = [@Rev]
+			            VAR K = Dim_Products[ProductName]
+			            RETURN
+			                DIVIDE (
+			                    SUMX (
+			                        FILTER (
+			                            Sold,
+			                            [@Rev] > R
+			                                || ( [@Rev] = R && Dim_Products[ProductName] <= K )
+			                        ),
+			                        [@Rev]
+			                    ),
+			                    TotalRev
+			                )
+			    )
+			VAR InClass =
+			    FILTER (
+			        WithCumPct,
+			        [@CumPct] > SELECTEDVALUE ( ABC_Class[From] )
+			            && [@CumPct] <= SELECTEDVALUE ( ABC_Class[To] )
+			    )
+			RETURN
+			    DIVIDE ( SUMX ( InClass, [@Rev] ), TotalRev )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Concentration
+		lineageTag: 52903e2f-a925-420f-a1fb-3f39dd1d6645
+
+	measure 'Product ABC Class' =
+			
+			VAR p = [Cumulative Revenue %]
+			RETURN
+			    IF (
+			        ISINSCOPE ( Dim_Products[ProductName] ) && NOT ISBLANK ( p ) && p > 0,
+			        CALCULATE (
+			            SELECTEDVALUE ( ABC_Class[Class] ),
+			            FILTER ( ALL ( ABC_Class ), p > ABC_Class[From] && p <= ABC_Class[To] )
+			        )
+			    )
+		displayFolder: Concentration
+		lineageTag: 1a0863a4-e4f5-44a0-8b17-849427023a6c
+
+	measure 'Cumulative Revenue % (Model)' =
+			
+			VAR CurrentName = SELECTEDVALUE ( Dim_Products[ModelName] )
+			VAR Population =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ModelName] ),
+			            "@Rev", CALCULATE ( [Total Revenue] )
+			        ),
+			        REMOVEFILTERS ( Dim_Products ) -- a drillthrough can carry product, model or category filters, which must not shrink the ranking
+			    )
+			VAR CurrentRev =
+			    MAXX ( FILTER ( Population, Dim_Products[ModelName] = CurrentName ), [@Rev] )
+			VAR Sold = FILTER ( Population, [@Rev] > 0 )
+			VAR CumulativeSet =
+			    FILTER (
+			        Sold,
+			        [@Rev] > CurrentRev
+			            || ( [@Rev] = CurrentRev && Dim_Products[ModelName] <= CurrentName )
+			    )
+			RETURN
+			    IF (
+			        CurrentRev > 0,
+			        DIVIDE ( SUMX ( CumulativeSet, [@Rev] ), SUMX ( Sold, [@Rev] ) )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Concentration\Model grain
+		lineageTag: 5aca7f6e-7187-4323-9c4c-844fa991d206
+
+	measure 'Product Rank (Model)' =
+			
+			RANKX (
+			    ALLSELECTED ( Dim_Products[ModelName] ),
+			    [Total Revenue],
+			    ,
+			    DESC,
+			    Skip
+			)
+		formatString: 0
+		displayFolder: Concentration\Model grain
+		lineageTag: f49e034f-7452-448d-81b7-9f00a3a4e228
+
+	measure 'Top20 Products Sales% (Model)' =
+			
+			VAR TotalRevenueAll =
+			    CALCULATE ( [Total Revenue], ALLSELECTED ( Dim_Products[ModelName] ) )
+			VAR Top20Revenue =
+			    CALCULATE (
+			        [Total Revenue],
+			        TOPN ( 20, ALLSELECTED ( Dim_Products[ModelName] ), [Total Revenue], DESC )
+			    )
+			RETURN
+			    DIVIDE ( Top20Revenue, TotalRevenueAll )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Concentration\Model grain
+		lineageTag: 3a89ed63-d1de-434c-a753-f1af82c74902
+
+	measure 'Pareto % (Model)' =
+			
+			VAR CurrentModelRevenue = [Total Revenue]
+			VAR Top20Models =
+			    TOPN ( 20, ALLSELECTED ( Dim_Products[ModelName] ), [Total Revenue], DESC )
+			VAR CumulativeRevenue =
+			    CALCULATE (
+			        [Total Revenue],
+			        FILTER ( Top20Models, [Total Revenue] >= CurrentModelRevenue )
+			    )
+			VAR DenominatorAll =
+			    CALCULATE ( [Total Revenue], ALLSELECTED ( Dim_Products[ModelName] ) )
+			RETURN
+			    DIVIDE ( CumulativeRevenue, DenominatorAll )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Concentration\Model grain
+		lineageTag: 9454d038-18b0-4222-9db9-fbd62e75794e
+
+	measure 'Gini Coefficient (Model)' =
+			
+			VAR ModelRevenues =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ModelName] ),
+			            "@Rev", CALCULATE ( [Total Revenue] ) + 0
+			        ),
+			        ALLSELECTED ( Dim_Products )
+			    )
+			VAR Sold = FILTER ( ModelRevenues, [@Rev] > 0 )
+			VAR N = COUNTROWS ( Sold )
+			VAR MeanRev = AVERAGEX ( Sold, [@Rev] )
+			VAR SumAbsDiff =
+			    SUMX (
+			        Sold,
+			        VAR R1 = [@Rev]
+			        RETURN SUMX ( Sold, ABS ( R1 - [@Rev] ) )
+			    )
+			RETURN
+			    DIVIDE ( SumAbsDiff, 2 * N * N * MeanRev )
+		formatString: 0.00
+		displayFolder: Concentration\Model grain
+		lineageTag: bbd74092-66c9-4392-91ca-044af5a46a02
+
+	measure 'Pct of Products for 80% Revenue (Model)' =
+			
+			VAR Population =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ModelName] ),
+			            "@Rev", CALCULATE ( [Total Revenue] ) + 0
+			        ),
+			        ALLSELECTED ( Dim_Products )
+			    )
+			VAR Sold = FILTER ( Population, [@Rev] > 0 )
+			VAR TotalRev = SUMX ( Sold, [@Rev] )
+			VAR N = COUNTROWS ( Sold )
+			VAR WithCumFromTop =
+			    ADDCOLUMNS (
+			        Sold,
+			        "@CumTop",
+			            VAR R = [@Rev]
+			            VAR K = Dim_Products[ModelName]
+			            RETURN
+			                SUMX (
+			                    FILTER (
+			                        Sold,
+			                        [@Rev] > R
+			                            || ( [@Rev] = R && Dim_Products[ModelName] <= K )
+			                    ),
+			                    [@Rev]
+			                )
+			    )
+			VAR ProductsNeeded =
+			    COUNTROWS ( FILTER ( WithCumFromTop, [@CumTop] < 0.8 * TotalRev ) ) + 1
+			RETURN
+			    DIVIDE ( ProductsNeeded, N )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Concentration\Model grain
+		lineageTag: 12505f4c-7853-4727-81e1-6aed90c7da3e
+
+	measure 'Product ABC Class (Model)' =
+			
+			VAR p = [Cumulative Revenue % (Model)]
+			RETURN
+			    IF (
+			        ISINSCOPE ( Dim_Products[ModelName] ) && NOT ISBLANK ( p ) && p > 0,
+			        CALCULATE (
+			            SELECTEDVALUE ( ABC_Class[Class] ),
+			            FILTER ( ALL ( ABC_Class ), p > ABC_Class[From] && p <= ABC_Class[To] )
+			        )
+			    )
+		displayFolder: Concentration\Model grain
+		lineageTag: dba65c38-6a37-4b28-a0ad-54143c6fa33d
+
+	measure 'Metric Value' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( Metric[Measure], "Total Revenue" ),
+			    "Total Revenue", [Total Revenue],
+			    "Gross Profit", [Gross Profit],
+			    "Quantity Sold", [Quantity Sold],
+			    "Order Lines", [Order Lines]
+			)
+		displayFolder: Pareto\Dynamic
+		lineageTag: 8b38e05b-382d-4749-8021-6c0c2958baaa
+
+		formatStringDefinition =
+				SWITCH (
+				    SELECTEDVALUE ( Metric[Measure], "Total Revenue" ),
+				    "Total Revenue",  "$#,0,,.0""M""",
+				    "Gross Profit",   "$#,0,,.0""M""",
+				    "Quantity Sold",  "#,0",
+				    "Order Lines",    "#,0"
+				)
+
+	measure 'Pareto Threshold Value' =
+			
+			IF (
+			    NOT ISFILTERED ( 'Pareto Threshold'[Value] ),
+			    0.80,
+			    SELECTEDVALUE ( 'Pareto Threshold'[Value] )
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Pareto\Dynamic
+		lineageTag: 8901bd12-fd5f-48ee-a6e6-82b1528a16f8
+
+	measure 'Pareto Cumulative (Dynamic)' =
+			
+			VAR x_pos = SELECTEDVALUE ( X_Axis[X] )
+			VAR points =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ProductName] ),
+			            "@Value", [Metric Value] + 0
+			        ),
+			        [@Value] > 0
+			    )
+			VAR n = COUNTROWS ( points )
+			VAR cumulated =
+			    WINDOW (
+			        1, ABS, x_pos, ABS,
+			        points,
+			        ORDERBY ( [@Value], DESC, Dim_Products[ProductName], ASC )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( x_pos ) && x_pos <= n,
+			        SUMX ( cumulated, [@Value] )
+			    )
+		formatString: #,0.00
+		displayFolder: Pareto\Dynamic
+		lineageTag: 885dc562-e8b2-49a1-a65d-98d029bda417
+
+	measure 'Pareto % (Dynamic)' =
+			
+			DIVIDE ( [Pareto Cumulative (Dynamic)], [Metric Value] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Pareto\Dynamic
+		lineageTag: 307f6eff-007b-44da-90c6-af3e2e2fc1a4
+
+	measure 'Products for Threshold' =
+			
+			VAR t = [Pareto Threshold Value]
+			VAR Population =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ProductName] ),
+			            "@Value", [Metric Value] + 0
+			        ),
+			        ALLSELECTED ( Dim_Products )
+			    )
+			VAR Sold = FILTER ( Population, [@Value] > 0 )
+			VAR Total = SUMX ( Sold, [@Value] )
+			VAR WithCum =
+			    ADDCOLUMNS (
+			        Sold,
+			        "@CumTop",
+			            VAR V = [@Value]
+			            VAR K = Dim_Products[ProductName]
+			            RETURN
+			                SUMX (
+			                    FILTER (
+			                        Sold,
+			                        [@Value] > V
+			                            || ( [@Value] = V && Dim_Products[ProductName] <= K )
+			                    ),
+			                    [@Value]
+			                )
+			    )
+			RETURN
+			    IF (
+			        COUNTROWS ( Sold ) > 0 && Total > 0 && NOT ISBLANK ( t ),
+			        MIN (
+			            COUNTROWS ( Sold ),
+			            COUNTROWS ( FILTER ( WithCum, [@CumTop] < t * Total ) ) + 1
+			        )
+			    )
+		formatString: 0
+		displayFolder: Pareto\Dynamic
+		lineageTag: 7f8a5a65-9cc1-48db-86a3-413703da3e09
+
+	measure 'Pct of Products for Threshold' =
+			
+			VAR Population =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ProductName] ),
+			            "@Value", [Metric Value] + 0
+			        ),
+			        ALLSELECTED ( Dim_Products )
+			    )
+			VAR Sold = FILTER ( Population, [@Value] > 0 )
+			RETURN
+			    DIVIDE ( [Products for Threshold], COUNTROWS ( Sold ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Pareto\Dynamic
+		lineageTag: e1e30ee3-f98e-4a57-9262-73acecec5971
+
+	measure 'Pareto Point Product' =
+			
+			VAR x_pos = SELECTEDVALUE ( X_Axis[X] )
+			VAR points =
+			    FILTER (
+			        ADDCOLUMNS (
+			            ALLSELECTED ( Dim_Products[ProductName] ),
+			            "@Value", [Metric Value] + 0
+			        ),
+			        [@Value] > 0
+			    )
+			VAR pt =
+			    WINDOW (
+			        x_pos, ABS, x_pos, ABS,
+			        points,
+			        ORDERBY ( [@Value], DESC, Dim_Products[ProductName], ASC )
+			    )
+			RETURN
+			    MAXX ( pt, Dim_Products[ProductName] )
+		displayFolder: Pareto\Dynamic
+		lineageTag: b8d256c5-9fd8-4275-aec7-2357c98b0a01
+
+	measure 'Pareto Point Amount' =
+			
+			VAR x_pos = SELECTEDVALUE ( X_Axis[X] )
+			VAR points =
+			    FILTER (
+			        ADDCOLUMNS (
+			            ALLSELECTED ( Dim_Products[ProductName] ),
+			            "@Value", [Metric Value] + 0
+			        ),
+			        [@Value] > 0
+			    )
+			VAR pt =
+			    WINDOW (
+			        x_pos, ABS, x_pos, ABS,
+			        points,
+			        ORDERBY ( [@Value], DESC, Dim_Products[ProductName], ASC )
+			    )
+			RETURN
+			    SUMX ( pt, [@Value] )
+		displayFolder: Pareto\Dynamic
+		lineageTag: acb780ac-4983-4920-8ff8-16f8b7ade2ff
+
+		formatStringDefinition =
+				SWITCH (
+				    SELECTEDVALUE ( Metric[Measure], "Total Revenue" ),
+				    "Total Revenue",  "$#,0",
+				    "Gross Profit",   "$#,0",
+				    "Quantity Sold",  "#,0",
+				    "Order Lines",    "#,0"
+				)
+
+	measure 'Order Lines' =
+			
+			COUNTROWS ( Fact_Sales )
+		formatString: #,0
+		lineageTag: f70ecd02-6266-48e7-9b56-8a6401b4294c
+
+	measure 'Previous Month Return Rate' =
+			
+			CALCULATE (
+			    [Return Rate],
+			    DATEADD (
+			        Dim_Calendar[Date],
+			        -1,
+			        MONTH
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2b8e6a47-5c13-4f0d-b7a9-91d4c3e7f206
+
+	measure 'Returned Value' =
+			
+			SUMX (
+			    Fact_Returns,
+			    Fact_Returns[ReturnQuantity] * RELATED ( Dim_Products[ProductPrice] )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 6d2f4c1e-8a37-4b59-9e02-3f7c1a5d8e64
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Median Revenue Per Customer' =
+			
+			MEDIANX (
+			    VALUES ( Fact_Sales[CustomerKey] ),
+			    [Total Revenue]
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 4c9d1f6e-82b7-4a35-9e10-d7a3f5c8b214
+
+	measure 'Gini Coefficient (Road and Mountain)' =
+			
+			VAR ProductRevenues =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( Dim_Products[ProductName] ),
+			            "@Rev", CALCULATE ( [Total Revenue] )
+			        ),
+			        ALLSELECTED ( Dim_Products ),
+			        KEEPFILTERS ( Dim_Product_Subcategories[SubcategoryName] IN { "Road Bikes", "Mountain Bikes" } )
+			    )
+			VAR Sold = FILTER ( ProductRevenues, [@Rev] > 0 )
+			VAR N = COUNTROWS ( Sold )
+			VAR MeanRev = AVERAGEX ( Sold, [@Rev] )
+			VAR SumAbsDiff =
+			    SUMX (
+			        Sold,
+			        VAR R1 = [@Rev]
+			        RETURN SUMX ( Sold, ABS ( R1 - [@Rev] ) )
+			    )
+			RETURN
+			    DIVIDE ( SumAbsDiff, 2 * N * N * MeanRev )
+		formatString: 0.00
+		displayFolder: Concentration
+		lineageTag: 7e41d9c2-3a68-4b15-8f27-c05b6e92a1d3
+
+	partition 'Measure Table' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [dummy = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"dummy", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"dummy"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

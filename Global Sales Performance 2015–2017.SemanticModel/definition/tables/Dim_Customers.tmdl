@@ -1,0 +1,197 @@
+table Dim_Customers
+	lineageTag: 0115eb6a-495b-43da-a01a-f9d61c7b6dd0
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5ee78875-ad78-4deb-b09e-50b65913d96f
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prefix
+		dataType: string
+		isHidden
+		lineageTag: a962dd6a-f36c-4fb5-8ff3-3601dbd58929
+		summarizeBy: none
+		sourceColumn: Prefix
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		isHidden
+		lineageTag: 7c7005b6-5544-4dd5-981e-2d2d100adfef
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		isHidden
+		lineageTag: defb30a6-dabc-4bab-9f0d-e8a9073e9bcd
+		summarizeBy: none
+		sourceColumn: LastName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthDate
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 25b3f93c-c710-4f0c-9450-f22f4fecdf68
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: a100671d-c21f-432a-a287-debb20d3c04d
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: e916835b-44aa-4ae2-a87f-69b732dfb84d
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmailAddress
+		dataType: string
+		isHidden
+		lineageTag: bf8bfe4a-b454-4ba0-aefa-1e01c55013eb
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnnualIncome
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 1902a13e-50b1-4f22-baf5-21c4223a4f36
+		summarizeBy: none
+		sourceColumn: AnnualIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalChildren
+		dataType: int64
+		formatString: 0
+		lineageTag: 0db338aa-8af6-478a-a1d2-5072f7a369a0
+		summarizeBy: none
+		sourceColumn: TotalChildren
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationLevel
+		dataType: string
+		lineageTag: add1b537-4ed5-42f5-9cc5-803449ec6a0a
+		summarizeBy: none
+		sourceColumn: EducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occupation
+		dataType: string
+		lineageTag: 0416f995-e74a-4ed9-b87a-51aca6b99a54
+		summarizeBy: none
+		sourceColumn: Occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeOwner
+		dataType: string
+		lineageTag: 42b05a9f-024a-49b9-9b3f-bdb2af410c48
+		summarizeBy: none
+		sourceColumn: HomeOwner
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullName
+		dataType: string
+		lineageTag: baff4e71-8560-48ee-8c35-d590cc190992
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DomainName
+		dataType: string
+		isHidden
+		lineageTag: 0a6bd985-8c3a-48bf-ad5a-8bbfa3139eff
+		summarizeBy: none
+		sourceColumn: DomainName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Display' = ```
+			
+			VAR ThisName = Dim_Customers[FullName]
+			VAR SharedBy =
+			    CALCULATE (
+			        COUNTROWS ( Dim_Customers ),
+			        ALLEXCEPT ( Dim_Customers, Dim_Customers[FullName] )
+			    )
+			RETURN
+			    IF (
+			        SharedBy > 1,
+			        ThisName & " (#" & Dim_Customers[CustomerKey] & ")",
+			        ThisName
+			    )
+			
+			```
+		lineageTag: ffba92ec-87dd-487d-9de8-80382d5e8b9f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Customers = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files(DataFolderPath),
+				    #"Added Custom" = Table.AddColumn(Source, "Custom", each Csv.Document([Content])),
+				    #"Filtered Rows" = Table.SelectRows(#"Added Custom", each true),
+				    #"SelectedFile" = #"Filtered Rows"{[Name="AdventureWorks_Customers.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"SelectedFile",[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerKey", Int64.Type}, {"Prefix", type text}, {"FirstName", type text}, {"LastName", type text}, {"BirthDate", type text}, {"MaritalStatus", type text}, {"Gender", type text}, {"EmailAddress", type text}, {"AnnualIncome", type text}, {"TotalChildren", Int64.Type}, {"EducationLevel", type text}, {"Occupation", type text}, {"HomeOwner", type text}}),
+				    #"Convert BirthDate to Date" = Table.TransformColumnTypes(#"Changed Type", {{"BirthDate", type date}}, "en-US"),
+				    #"Remove $ from AnnualIncome" = Table.ReplaceValue(#"Convert BirthDate to Date","$","",Replacer.ReplaceText,{"AnnualIncome"}),
+				    #"Convert AnnualIncome to Currency" = Table.TransformColumnTypes(#"Remove $ from AnnualIncome", {{"AnnualIncome", Currency.Type}}, "en-US"),
+				    #"Capitalize Prefix FirstName LastName" = Table.TransformColumns(#"Convert AnnualIncome to Currency",{{"Prefix", Text.Proper, type text}, {"FirstName", Text.Proper, type text}, {"LastName", Text.Proper, type text}}),
+				    #"Add FullName" = Table.AddColumn(#"Capitalize Prefix FirstName LastName", "FullName", each Text.Combine({[Prefix], [FirstName], [LastName]}, " "), type text),
+				    #"Reordered FullName" = Table.ReorderColumns(#"Add FullName",{"CustomerKey", "Prefix", "FirstName", "LastName", "FullName", "BirthDate", "MaritalStatus", "Gender", "EmailAddress", "AnnualIncome", "TotalChildren", "EducationLevel", "Occupation", "HomeOwner"}),
+				    #"Add DomainName" = Table.AddColumn(#"Reordered FullName", "DomainName", each Text.Replace(Text.Proper(Text.BetweenDelimiters([EmailAddress], "@", ".")), "-"," ")),
+				    #"Reordered DomainName" = Table.ReorderColumns(#"Add DomainName",{"CustomerKey", "Prefix", "FirstName", "LastName", "FullName", "BirthDate", "MaritalStatus", "Gender", "EmailAddress", "DomainName", "AnnualIncome", "TotalChildren", "EducationLevel", "Occupation", "HomeOwner"})
+				in
+				    #"Reordered DomainName"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

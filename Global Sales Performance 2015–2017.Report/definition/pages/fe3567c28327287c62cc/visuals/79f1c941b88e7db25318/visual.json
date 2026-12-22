@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "79f1c941b88e7db25318",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 11000,
+    "height": 719.25403050108935,
+    "width": 257.00392156862745,
+    "tabOrder": 15000
+  },
+  "visualGroup": {
+    "displayName": "Slicer Panel",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

@@ -1,0 +1,41 @@
+relationship AutoDetected_aef5e84e-34e7-4852-89c4-612381b5381f
+	fromColumn: Fact_Sales.ProductKey
+	toColumn: Dim_Products.ProductKey
+
+relationship AutoDetected_2f9af7ce-beed-4032-87d7-d7b5910a68e8
+	fromColumn: Fact_Returns.ProductKey
+	toColumn: Dim_Products.ProductKey
+
+relationship AutoDetected_b3ed7379-746c-42f6-aba1-22c87311b872
+	fromColumn: Fact_Sales.CustomerKey
+	toColumn: Dim_Customers.CustomerKey
+
+relationship AutoDetected_099c23f2-eed9-420d-a567-88330bf59b5f
+	fromColumn: Dim_Products.ProductSubcategoryKey
+	toColumn: Dim_Product_Subcategories.ProductSubcategoryKey
+
+relationship AutoDetected_be29984d-de39-48ac-b296-4b2ac1707a44
+	fromColumn: Dim_Product_Subcategories.ProductCategoryKey
+	toColumn: Dim_Product_Categories.ProductCategoryKey
+
+relationship 32c3f6bf-72ad-f48e-0409-ee9376ed5d51
+	fromColumn: Fact_Sales.OrderDate
+	toColumn: Dim_Calendar.Date
+
+relationship 25cc1fac-656c-a7fc-9908-7d8f09ac96bf
+	fromColumn: Fact_Sales.TerritoryKey
+	toColumn: Dim_Territories.SalesTerritoryKey
+
+relationship 9979ef4e-a41a-7d5d-cc5c-3f51924d1fef
+	isActive: false
+	fromColumn: Fact_Sales.StockDate
+	toColumn: Dim_Calendar.Date
+
+relationship ec98dc7c-a6ae-7b9b-9eb4-bdf4dcab621f
+	fromColumn: Fact_Returns.ReturnDate
+	toColumn: Dim_Calendar.Date
+
+relationship 7305d0b7-b847-e152-121f-5152eb09b94a
+	fromColumn: Fact_Returns.TerritoryKey
+	toColumn: Dim_Territories.SalesTerritoryKey
+

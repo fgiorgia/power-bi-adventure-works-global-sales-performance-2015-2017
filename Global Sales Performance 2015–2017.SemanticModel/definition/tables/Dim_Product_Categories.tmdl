@@ -1,0 +1,41 @@
+table Dim_Product_Categories
+	lineageTag: f2f3725d-d328-48a8-814e-3a1deb61f621
+
+	column ProductCategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a821188e-9865-4337-8f81-27bf3d946ef1
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		lineageTag: 7cdcd7d5-d885-4459-aad2-787319e9f126
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Product_Categories = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files(DataFolderPath),
+				    #"Added Custom" = Table.AddColumn(Source, "Custom", each Csv.Document([Content])),
+				    #"Filtered Rows" = Table.SelectRows(#"Added Custom", each true),
+				    #"SelectedFile" = #"Filtered Rows"{[Name="AdventureWorks_Product_Categories.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"SelectedFile",[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductCategoryKey", Int64.Type}, {"CategoryName", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

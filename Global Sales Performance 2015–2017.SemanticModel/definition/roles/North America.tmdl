@@ -1,0 +1,7 @@
+role 'North America'
+	modelPermission: read
+
+	tablePermission Dim_Territories = Dim_Territories[Continent] = "North America"
+
+	annotation PBI_Id = 29f041a2e4c7456a917d2c6c54ea72b8
+

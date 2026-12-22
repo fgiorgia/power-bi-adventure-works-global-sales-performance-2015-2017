@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.6.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 60,
+    "z": 10000,
+    "height": 53,
+    "width": 324,
+    "tabOrder": 5000
+  },
+  "objects": {
+    "general": [],
+    "selection": [],
+    "layout": [
+      {
+        "properties": {
+          "maxTiles": {
+            "expr": {
+              "Literal": {
+                "Value": "2L"
+              }
+            }
+          },
+          "cellPadding": {
+            "expr": {
+              "Literal": {
+                "Value": "15L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "overFlow": [],
+    "actionState": [],
+    "value": [
+      {
+        "properties": {
+          "fontSize": {
+            "expr": {
+              "Literal": {
+                "Value": "10D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "id": "default"
+        }
+      }
+    ],
+    "background": [],
+    "shapeCustomRectangle": [],
+    "fillCustom": [],
+    "data": [],
+    "label": []
+  }
+}

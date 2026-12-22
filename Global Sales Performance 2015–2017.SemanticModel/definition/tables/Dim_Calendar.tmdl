@@ -1,0 +1,163 @@
+table Dim_Calendar
+	lineageTag: d1e22037-3191-495c-8c95-0bdddffa3469
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 71cb9470-b72b-4501-87b3-04afd2017296
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 6f53284d-b3b5-4679-b470-ce867c2ed9db
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Week'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f96c37f5-dede-4966-8eb1-667bdd3aa87e
+		summarizeBy: none
+		sourceColumn: Start of Week
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start of Month'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: d15d3347-6418-4064-902b-2a813b1f974a
+		summarizeBy: none
+		sourceColumn: Start of Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 0fe640c9-5e6b-4c3f-8719-fd2830a10d00
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: 'Month Number'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: bf1f8e30-cdc1-4bc3-af4b-527d863c239b
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Year'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5f1e7b38-c402-42e8-8a42-4b3e102dfe09
+		summarizeBy: none
+		sourceColumn: Start of Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: d6e2cf51-bb76-492a-a74c-961e8db21859
+		summarizeBy: none
+		sourceColumn: Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Quarter' = STARTOFQUARTER(Dim_Calendar[Date])
+		formatString: Short Date
+		lineageTag: 526e055a-4ef0-44ca-9b13-87744926a778
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: dead0d7f-1386-4970-8cfe-a38e142a3929
+
+		level 'Start of Year'
+			lineageTag: c65b15da-5b20-4f7f-a09c-aa54ca757627
+			column: 'Start of Year'
+
+		level 'Start of Month'
+			lineageTag: 712a9233-4944-4a4a-8a79-d5887ecda295
+			column: 'Start of Month'
+
+		level 'Start of Week'
+			lineageTag: afa207a8-ea12-436c-8f0f-71a42af223af
+			column: 'Start of Week'
+
+		level Date
+			lineageTag: 1146b2df-ce45-4784-8915-cedc5ee0d51f
+			column: Date
+
+		changedProperty = IsHidden
+
+	partition Dim_Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files(DataFolderPath),
+				    #"Added Custom" = Table.AddColumn(Source, "Custom", each Csv.Document([Content])),
+				    #"Filtered Rows" = Table.SelectRows(#"Added Custom", each ([Name] = "AdventureWorks_Calendar.csv")),
+				    #"SelectedFile" = #"Filtered Rows"{[Name="AdventureWorks_Calendar.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"SelectedFile",[Delimiter=",", Columns=1, Encoding=1252, QuoteStyle=QuoteStyle.Csv]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Imported CSV",{{"Column1", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type text}}),
+				    #"Convert Date Column to Date" = Table.TransformColumnTypes(#"Changed Type1", {{"Date", type date}}, "en-US"),
+				    #"Inserted Day Name" = Table.AddColumn(#"Convert Date Column to Date", "Day Name", each Date.DayOfWeekName([Date]), type text),
+				    #"Inserted Start of Week" = Table.AddColumn(#"Inserted Day Name", "Start of Week", each Date.StartOfWeek([Date], Day.Monday)),
+				    #"Inserted Start of Month" = Table.AddColumn(#"Inserted Start of Week", "Start of Month", each Date.StartOfMonth([Date]), type date),
+				    #"Inserted Month Name" = Table.AddColumn(#"Inserted Start of Month", "Month Name", each Date.MonthName([Date]), type text),
+				    #"Inserted Month Number" = Table.AddColumn(#"Inserted Month Name", "Month Number", each Date.Month([Date]), Int64.Type),
+				    #"Inserted Year" = Table.AddColumn(#"Inserted Month Number", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Inserted Start of Year" = Table.AddColumn(#"Inserted Year", "Start of Year", each Date.StartOfYear([Date]), type date),
+				    #"Reordered Start of Year" = Table.ReorderColumns(#"Inserted Start of Year",{"Date", "Day Name", "Start of Week", "Start of Month", "Month Name", "Month Number", "Start of Year", "Year"}),
+				    #"Convert Start of Week to Date" = Table.TransformColumnTypes(#"Reordered Start of Year", {{"Start of Week", type date}}, "en-US")
+				in
+				    #"Convert Start of Week to Date"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

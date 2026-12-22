@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.6.0/schema.json",
+  "position": {
+    "x": 216,
+    "y": 187,
+    "z": 16000,
+    "height": 41,
+    "width": 108,
+    "tabOrder": 16000
+  },
+  "objects": {
+    "data": [],
+    "general": [],
+    "selection": [],
+    "header": [],
+    "items": [
+      {
+        "properties": {
+          "textSize": {
+            "expr": {
+              "Literal": {
+                "Value": "8D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

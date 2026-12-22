@@ -1,0 +1,179 @@
+table Fact_Sales
+	lineageTag: 3d200e10-0354-4b11-85be-3f3490c2247f
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ffd7ae1c-7026-4dc3-858d-4094ac66ae8a
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column StockDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b5cc31a7-31c5-437a-b3a2-1ceeb4a1a12b
+		summarizeBy: none
+		sourceColumn: StockDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OrderNumber
+		dataType: string
+		lineageTag: 1a46cdb2-451e-401f-9649-f61247063af6
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 025a89b4-506f-4814-817d-940b450ccf4a
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 74d0700b-4788-4df6-b9e5-365699e4c3aa
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bdbae2fb-818b-4d08-aa27-16a0b43db76e
+		summarizeBy: none
+		sourceColumn: TerritoryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderLineItem
+		dataType: int64
+		formatString: 0
+		lineageTag: 511a3f18-c9da-4bac-8a78-7d2f43a1466f
+		summarizeBy: none
+		sourceColumn: OrderLineItem
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: c03b6b66-877d-4c31-8970-aa1f9c4b4d8b
+		summarizeBy: sum
+		sourceColumn: OrderQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group' =
+			
+			VAR CurrentAge = Fact_Sales[CustomerAge]
+			RETURN
+			SWITCH( TRUE(),
+			    ISBLANK(CurrentAge), "Unknown",    -- Unreachable: CustomerAge is never blank
+			    CurrentAge < 20, "Under 20",
+			    CurrentAge < 30, "20-29",           -- Automatically implies >= 20
+			    CurrentAge < 40, "30-39",           -- Automatically implies >= 30
+			    CurrentAge < 50, "40-49",
+			    CurrentAge < 60, "50-59",
+			    CurrentAge < 70, "60-69",
+			    "70+"
+			)
+		lineageTag: 4d7a1d7c-3dd0-46bb-93f1-e6fffd0e72c2
+		summarizeBy: none
+		sortByColumn: 'Age Group Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerAge =
+			
+			YEAR ( Fact_Sales[OrderDate] )
+			- YEAR ( RELATED ( Dim_Customers[BirthDate] ) )
+			+ IF (
+			    DATE (
+			        2000,
+			        MONTH ( Fact_Sales[OrderDate] ),
+			        DAY ( Fact_Sales[OrderDate] )
+			    ) < DATE (
+			        2000,
+			        MONTH ( RELATED ( Dim_Customers[BirthDate] ) ),
+			        DAY ( RELATED ( Dim_Customers[BirthDate] ) )
+			    ),
+			    - 1,
+			    0
+			)
+		formatString: 0
+		lineageTag: aa0a3a43-9f24-452b-98b7-de18747dfb3a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group Sort' = ```
+			
+			
+						VAR CurrentAge = Fact_Sales[CustomerAge]
+						RETURN
+						SWITCH( TRUE(),
+						    ISBLANK(CurrentAge), 9,
+						    CurrentAge < 20, 1,
+						    CurrentAge < 30, 2,
+						    CurrentAge < 40, 3,
+						    CurrentAge < 50, 4,
+						    CurrentAge < 60, 5,
+						    CurrentAge < 70, 6,
+						    7
+						)
+			```
+		isHidden
+		formatString: 0
+		lineageTag: 8c74a5c4-ba3e-4f18-b6ba-81a29ae283d8
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	partition Fact_Sales = m
+		mode: import
+		source =
+				let
+				    Source = AdventureWorks,
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Filtered Rows by Sales files" = Table.SelectRows(#"Renamed Columns1", each ([Source.Name] = "AdventureWorks_Sales_2015.csv" or [Source.Name] = "AdventureWorks_Sales_2016.csv" or [Source.Name] = "AdventureWorks_Sales_2017.csv")),
+				    #"Filtered Hidden Files2" = Table.SelectRows(#"Filtered Rows by Sales files", each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function2" = Table.AddColumn(#"Filtered Hidden Files2", "Transform File (2)", each #"Transform File (2)"([Content])),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Invoke Custom Function2", {"Transform File (2)"}),
+				    #"Expanded Sales Table" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (2)", Table.ColumnNames(#"Transform File (2)"(#"Sample File (2)"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Sales Table",{{"OrderDate", type text}, {"StockDate", type text}, {"OrderNumber", type text}, {"ProductKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"TerritoryKey", Int64.Type}, {"OrderLineItem", Int64.Type}, {"OrderQuantity", Int64.Type}}),
+				    #"Convert Date Columns to Date" = Table.TransformColumnTypes(#"Changed Type", {{"OrderDate", type date}, {"StockDate", type date}}, "en-US")
+				in
+				    #"Convert Date Columns to Date"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
