@@ -1,6 +1,7 @@
 # Power BI: per-user settings and saved data copies
 **/.pbi/
 *.pbix
+!/Global-Sales-Performance.pbix
 
 # Local export helpers
 extract-all.py

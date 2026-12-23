@@ -2,6 +2,8 @@
 
 A Power BI report on sales, customers and products for AdventureWorks, a fictional bicycle retailer, from January 2015 to June 2017. Built as the final project for ReDI School's AI & Data Analytics Course 2025 and revised in 2026.
 
+**[Download the report](https://github.com/fgiorgia/power-bi-adventure-works-global-sales-performance-2015-2017/raw/main/Global-Sales-Performance.pbix)** (`Global-Sales-Performance.pbix`, 3 MB) and open it in Power BI Desktop. The data is already inside.
+
 ![Report overview page](images/overview-desktop.png)
 
 ## What the report covers
@@ -91,17 +93,20 @@ RETURN
     )
 ```
 
-All measures are in [`Measure Table.tmdl`](<Global Sales Performance 2015–2017.SemanticModel/definition/tables/Measure Table.tmdl>).
+All measures are in [`Measure Table.tmdl`](<project/Global Sales Performance 2015–2017.SemanticModel/definition/tables/Measure Table.tmdl>).
 
 ## Open the report
 
-You need a recent version of Power BI Desktop. The report is saved as a Power BI project (`.pbip`), so the model and pages can be read as text on GitHub.
+You need a recent version of Power BI Desktop. `Global-Sales-Performance.pbix` is the only file you need. The map page uses Azure Maps, so you need to be signed in to Power BI to see it.
 
-1. Clone or download this repository to a short path such as `C:\AdventureWorks`. Some file names are long, and Windows can refuse them in a deep folder.
-2. Open `Global Sales Performance 2015–2017.pbip`.
-3. Go to **Transform data → Manage Parameters → DataFolderPath** and enter the full path of the `data` folder. It is already set to `C:\AdventureWorks\data`.
+## Explore the project files
+
+The `project` folder holds the same report as a Power BI project (`.pbip`), so the model and pages can be read as text on GitHub. The `.pbip` file does not open on its own: it needs the folders next to it.
+
+1. Download the whole repository (**Code → Download ZIP**) or clone it, and put it in a short path such as `C:\AdventureWorks`. Some file names are long, and Windows can refuse them in a deep folder.
+2. Open `Global Sales Performance 2015–2017.pbip` in the `project` folder.
+3. Go to **Transform data → Manage Parameters → DataFolderPath** and enter the full path of the `data` folder.
 4. Select **Close & Apply**, then **Refresh**. The pages stay empty until the data has loaded.
-5. The map page uses Azure Maps, so you need to be signed in to Power BI to see it.
 
 After a refresh, total revenue should be $24,914,586.82 across 25,164 orders.
 
