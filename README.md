@@ -2,7 +2,7 @@
 
 A Power BI report on sales, customers and products for AdventureWorks, a fictional bicycle retailer, from January 2015 to June 2017. Built as the final project for ReDI School's AI & Data Analytics Course 2025 and revised in 2026.
 
-**[Download the report](https://github.com/fgiorgia/power-bi-adventure-works-global-sales-performance-2015-2017/raw/main/Global-Sales-Performance.pbix)** (`Global-Sales-Performance.pbix`, 3 MB) and open it in Power BI Desktop. The data is already inside.
+**[Download the report](https://github.com/fgiorgia/power-bi-adventure-works-global-sales-performance-2015-2017/raw/main/Global-Sales-Performance-2015-2017.pbix)** (`Global-Sales-Performance-2015-2017.pbix`, 3 MB) and open it in Power BI Desktop. The data is already inside.
 
 ![Report overview page](images/overview-desktop.png)
 
@@ -97,7 +97,7 @@ All measures are in [`Measure Table.tmdl`](<project/Global Sales Performance 201
 
 ## Open the report
 
-You need a recent version of Power BI Desktop. `Global-Sales-Performance.pbix` is the only file you need. The map page uses Azure Maps, so you need to be signed in to Power BI to see it.
+You need a recent version of Power BI Desktop. `Global-Sales-Performance-2015-2017.pbix` is the only file you need. The map page uses Azure Maps, so you need to be signed in to Power BI to see it.
 
 ## Explore the project files
 
